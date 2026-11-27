@@ -1,12 +1,8 @@
-# HELIOS — Flexible Radiation Shielding
+# HELIOS: Flexible Multilayer Radiation Shielding
 
-## Overview
+HELIOS is a flexible multilayer radiation shield developed to protect spacecraft electronics from energetic particles. My contribution focused on modelling the shield in Geant4 and analyzing the energy deposited behind different shielding materials. **Pratyush Senthil** focused on manufacturability.
 
-HELIOS began as a conversation during Precalculus with my best friend about cosmic rays and their effects on spacecraft. We wanted to develop a flexible material that could help protect spacecraft electronics from radiation.
-
-I handled modelling our material's shielding performance, while **Pratyush Senthil** handled manufacturability. This repository contains the public portion of my Geant4 simulation, sample results, and the Python scripts I used to visualize them.
-
-HELIOS stands for **Hydrogel Enhancing Layer Integrated Orbital Shield**.
+HELIOS stands for **Hydrogel Enhancing Layer Integrated Orbital Shield**. This public repository contains selected simulation source, sample data, and the Python scripts I used to visualize the results.
 
 ## Material Design
 
