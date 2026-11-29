@@ -49,7 +49,7 @@ I primarily handled **simulation and computational modelling**: building the Gea
 
 ## Recognition
 
-- **Texas Science & Engineering Fair:** 2nd Grand Award.
+- **Texas Science & Engineering Fair:** 2nd Place in Materials Science.
 - **Greater Austin Regional Science & Engineering Fair:** 2nd Place in Materials Science.
 - **U.S. provisional patent application:** filed in January 2026.
 
