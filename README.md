@@ -4,6 +4,14 @@ HELIOS is a flexible multilayer radiation shield developed to protect spacecraft
 
 HELIOS stands for **Hydrogel Enhancing Layer Integrated Orbital Shield**. This public repository contains selected simulation source, sample data, and the Python scripts I used to visualize the results.
 
+## Test setup
+
+<p align="center">
+  <img src="assets/photos/helios-test-setup.jpg" alt="Radiation-testing equipment and instruments arranged for HELIOS" width="760">
+</p>
+
+<p align="center"><em>HELIOS radiation-testing setup.</em></p>
+
 ## Material Design
 
 HELIOS is a flexible, multilayer radiation-shielding material. The public simulation compares it against HDPE and an aluminium baseline. Its detailed material geometry was intentionally left out of this release; the available code and data show the computational comparison without exposing those files.
