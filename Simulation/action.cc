@@ -1,19 +1,11 @@
 #include "action.hh"
+#include "generator.hh"
 
-ActionInitialization::ActionInitialization() {
+ActionInitialization::ActionInitialization(const SimulationConfig& config)
+    : fConfig(config)
+{}
 
-}
-
-ActionInitialization::~ActionInitialization() {
-
-}
-
-void ActionInitialization::Build() const {
-	PrimaryGenerator* generator = new PrimaryGenerator();
-	SetUserAction(generator);
-
-	//RunAction* rAction = new RunAction;
-	//SetUserAction(rAction);
-
-
+void ActionInitialization::Build() const
+{
+    SetUserAction(new PrimaryGenerator(fConfig));
 }

@@ -1,34 +1,51 @@
 #include "generator.hh"
+#include "SimulationConfig.hh"
 
-PrimaryGenerator::PrimaryGenerator() {
-	fParticleGun = new G4ParticleGun(1);
-	fParticleEnergy = 100 * MeV;
-	fParticleGun->SetParticleEnergy(fParticleEnergy);
+#include "G4Event.hh"
+#include "G4ParticleGun.hh"
+#include "G4Proton.hh"
+#include "Randomize.hh"
 
-}
+#include <cmath>
+#include <cstdint>
+#include <random>
 
-PrimaryGenerator::~PrimaryGenerator() {
-	delete fParticleGun;
-}
+PrimaryGenerator::PrimaryGenerator(const SimulationConfig& config)
+    : fConfig(config), fParticleGun(std::make_unique<G4ParticleGun>(1))
+{}
 
-void PrimaryGenerator::SetParticleEnergy(G4double energy)
+PrimaryGenerator::~PrimaryGenerator() = default;
+
+void PrimaryGenerator::GeneratePrimaries(G4Event* event)
 {
-	fParticleEnergy = energy;
+    // Use the same initial stream for each event in both shield scenarios and in replay.
+    const auto baseSeed = static_cast<std::uint64_t>(fConfig.run.randomSeed);
+    const auto eventId = fConfig.electronics.HistoryId(event->GetEventID());
+    std::seed_seq input{static_cast<std::uint32_t>(baseSeed), static_cast<std::uint32_t>(baseSeed >> 32),
+                        static_cast<std::uint32_t>(eventId)};
+    std::uint32_t eventSeed = 0;
+    input.generate(&eventSeed, &eventSeed + 1);
+    G4Random::setTheSeed(1 + static_cast<long>(eventSeed % 900000000u));
+
+    fParticleGun->SetParticleDefinition(G4Proton::Proton());
+    fParticleGun->SetParticleEnergy(fConfig.beam.energy);
+    fParticleGun->SetParticleMomentumDirection({0, 0, 1});
+    fParticleGun->SetParticlePosition(SampleBeamPosition());
+    fParticleGun->GeneratePrimaryVertex(event);
 }
 
-void PrimaryGenerator::GeneratePrimaries(G4Event* anEvent) {
-	G4ParticleTable* particleTable = G4ParticleTable::GetParticleTable();
-	G4ParticleDefinition* particle1 = particleTable->FindParticle("proton");
-	G4ParticleDefinition* particle2 = particleTable->FindParticle("neutron");
-	G4ParticleDefinition* particle3 = particleTable->FindParticle("alpha");
-
-	G4ThreeVector pos(((G4UniformRand() * 2.0 - 1.0) * 4 * cm), ((G4UniformRand() * 2.0 - 1.0) * 4 * cm), -400);
-	G4ThreeVector mom(0., 0., 1);
-
-	fParticleGun->SetParticlePosition(pos);
-	fParticleGun->SetParticleMomentumDirection(mom);
-	fParticleGun->SetParticleEnergy(fParticleEnergy);
-	fParticleGun->SetParticleDefinition(particle1);
-
-	fParticleGun->GeneratePrimaryVertex(anEvent);
+G4ThreeVector PrimaryGenerator::SampleBeamPosition() const
+{
+    const auto& beam = fConfig.beam;
+    if (beam.sampleShieldFace) {
+        const auto x = (G4UniformRand() - 0.5) * fConfig.shield.width;
+        const auto y = (G4UniformRand() - 0.5) * fConfig.shield.height;
+        return beam.position + G4ThreeVector(x, y, 0);
+    }
+    if (beam.radius == 0.0) {
+        return beam.position;
+    }
+    const auto radius = beam.radius * std::sqrt(G4UniformRand());
+    const auto phi = 2.0 * CLHEP::pi * G4UniformRand();
+    return beam.position + G4ThreeVector(-radius * std::cos(phi), -radius * std::sin(phi), 0);
 }

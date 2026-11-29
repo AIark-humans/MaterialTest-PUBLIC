@@ -14,15 +14,15 @@ HELIOS stands for **Hydrogel Enhancing Layer Integrated Orbital Shield**. This p
 
 ## Material Design
 
-HELIOS is a flexible, multilayer radiation-shielding material. The public simulation compares it against HDPE and an aluminium baseline. Its detailed material geometry was intentionally left out of this release; the available code and data show the computational comparison without exposing those files.
+HELIOS is a flexible, multilayer radiation-shielding material. The original simulation compared it against HDPE and an aluminium baseline. The saved data show that comparison.
 
 ## Methodology
 
 I used Geant4 to model proton transport through the shielding and score absorbed dose and concentrated energy deposition in the detector.
 
-The individual sample CSVs cover **10, 25, 50, 100, 150, and 300 MeV** protons. Most cover 2–15 cm shield thicknesses; the 150 MeV file extends to 20 cm. The checked-in simulation driver sweeps 10, 25, 50, 100, and 300 MeV, using **100,000 primary protons per run**.
+The individual sample CSVs cover **10, 25, 50, 100, 150, and 300 MeV** protons. Most cover 2–15 cm shield thicknesses; the 150 MeV file extends to 20 cm. The original simulation driver swept 10, 25, 50, 100, and 300 MeV, using **100,000 primary protons per run**.
 
-The detector records two quantities:
+The original detector used two measurements.
 
 - **Absorbed dose:** deposited energy divided by the detector mass.
 - **High Risk Events:** the original CSV label for simulation steps whose deposited energy per unit length exceeds **10 keV/µm**. This is a screening metric for concentrated energy deposition, rather than a direct count of electronics failures.
@@ -43,6 +43,34 @@ The detector records two quantities:
 
 The underlying data are in [Data/](Data/), including [combined_output.csv](Data/combined_output.csv). The remaining energy-specific comparisons are in [Graphs/](Graphs/).
 
+## PCB simulation
+
+The Geant4 model uses a populated 80 × 55 mm four-layer PCB. Sensitive silicon cells in the microcontroller and memory register single-event upset (SEU) candidates when estimated collected charge reaches 0.20 fC within 100 ps under the default settings.
+
+![Simulated PCB with mounted components, copper traces, and the shield outlined in blue.](assets/pcb/pcb-model.png)
+
+*The blue outline marks the shield. Purple regions show the silicon dies.*
+
+![Cyan proton track through the shield and into the PCB's memory die.](assets/pcb/pcb-proton-event.png)
+
+*In this recorded replay, a modeled memory cell crossed the upset threshold.*
+
+### Build and run
+
+Use a C++17 compiler and Geant4 11.3 with its physics datasets and visualization support. If needed, set `Geant4_DIR` to the directory containing `Geant4Config.cmake`.
+
+```sh
+cmake -S Simulation -B build
+cmake --build build --config Release
+./build/matTest --events 20000 --energy 40
+```
+
+With Visual Studio on Windows, run `.\build\Release\matTest.exe` with the same arguments.
+
+By default, `matTest` compares the bare board with a 3 mm aluminium shield. `electronics_upsets.csv` reports candidate counts and probabilities for the board, MCU, and memory. `electronics_upsets_candidates.csv` records the cells and particle steps that crossed the threshold.
+
+Use `--vis` to open the board viewer. To replay the event pictured above, pass `--beam-target memory --replay-event 34 --replay-scenario shielded --vis` with the default shield settings. Run `matTest --help` for all options.
+
 ## Contributions
 
 I primarily handled **simulation and computational modelling**: building the Geant4 comparison, modelling shielding performance, and writing the Python scripts used to visualize the results. **Pratyush Senthil** focused on manufacturability.
@@ -57,7 +85,8 @@ I primarily handled **simulation and computational modelling**: building the Gea
 
 | Folder | Purpose |
 | --- | --- |
-| [Simulation/](Simulation/) | Public Geant4 source: proton generation, physics setup, detector scoring, and the sweep driver |
+| [Simulation/](Simulation/) | Geant4 PCB geometry, proton beam, and sensitive-cell scoring |
+| [assets/pcb/](assets/pcb/) | PCB geometry and event replay images |
 | [Data/](Data/) | Sample CSV outputs and the combined dataset used for the aggregate plots |
 | [Scripts/](Scripts/) | Python scripts for aggregate bar charts and dose-versus-thickness plots |
 | [Graphs/](Graphs/) | Saved dose and high-risk-event comparisons |

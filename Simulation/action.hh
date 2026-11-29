@@ -1,15 +1,17 @@
-#ifndef ACTION_HH
-#define ACTION_HH
+#ifndef MATERIAL_TEST_ACTION_HH
+#define MATERIAL_TEST_ACTION_HH
 
 #include "G4VUserActionInitialization.hh"
-#include "generator.hh"
+
+struct SimulationConfig;
 
 class ActionInitialization : public G4VUserActionInitialization {
 public:
-	ActionInitialization();
-	~ActionInitialization();
+    explicit ActionInitialization(const SimulationConfig& config);
+    void Build() const override;
 
-	virtual void Build() const;
+private:
+    const SimulationConfig& fConfig;
 };
 
 #endif

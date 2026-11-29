@@ -1,24 +1,26 @@
-#ifndef GENERATOR_HH
-#define GENERATOR_HH
+#ifndef MATERIAL_TEST_GENERATOR_HH
+#define MATERIAL_TEST_GENERATOR_HH
 
+#include "G4ThreeVector.hh"
 #include "G4VUserPrimaryGeneratorAction.hh"
-#include "G4ParticleGun.hh"
-#include "G4ParticleTable.hh"
-#include "G4SystemOfUnits.hh"
-#include "Randomize.hh"
+
+#include <memory>
+
+class G4ParticleGun;
+struct SimulationConfig;
 
 class PrimaryGenerator : public G4VUserPrimaryGeneratorAction {
 public:
-	PrimaryGenerator();
-	~PrimaryGenerator();
+    explicit PrimaryGenerator(const SimulationConfig& config);
+    ~PrimaryGenerator() override;
 
-	virtual void GeneratePrimaries(G4Event*);
-
-	void SetParticleEnergy(G4double energy);
+    void GeneratePrimaries(G4Event* event) override;
 
 private:
-	G4ParticleGun* fParticleGun;
-	G4double fParticleEnergy;
+    G4ThreeVector SampleBeamPosition() const;
+
+    const SimulationConfig& fConfig;
+    std::unique_ptr<G4ParticleGun> fParticleGun;
 };
 
 #endif
