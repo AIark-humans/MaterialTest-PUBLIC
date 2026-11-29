@@ -54,20 +54,8 @@ I primarily handled **simulation and computational modelling**: building the Gea
 | [Scripts/](Scripts/) | Python scripts for aggregate bar charts and dose-versus-thickness plots |
 | [Graphs/](Graphs/) | Saved dose and high-risk-event comparisons |
 
-## Usage and Public-Source Scope
+## Public-Source Scope
 
-You can open the CSVs and saved graphs directly without installing Geant4.
-
-To regenerate the aggregate bar charts, install the Python dependencies and run the script from the `Scripts/` directory:
-
-```bash
-python -m pip install numpy pandas matplotlib
-cd Scripts
-python barchart_maker.py
-```
-
-This reads `../Data/combined_output.csv` and writes the two bar-chart images into the current directory. The script requests the TeX Gyre Schola font; Matplotlib uses a fallback if it is unavailable.
-
-This is a partial research-code release. The original public release intentionally omitted `construction.cc` and `construction.hh`, along with `costGraph.py`. The Geant4 application depends on those geometry files, so **this snapshot cannot build as a complete simulation on its own**.
+This is a partial research-code release. The original public release intentionally omitted `construction.cc` and `construction.hh`, along with `costGraph.py`.
 
 For a separate simulation repository with material definitions and a fuller analysis workflow, see my [flexible-polymer shielding study](https://github.com/AIark-humans/Aerospace-Radiation-Shielding-Sim-And-Analysis-).
