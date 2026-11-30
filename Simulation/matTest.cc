@@ -35,9 +35,7 @@ int main(int argc, char* argv[]) try {
 
     G4Random::setTheSeed(config.run.randomSeed);
     G4RunManager runManager;
-    if (config.shield.thickness > 0) {
-        DetectorConstruction::BuildShieldMaterial(config.shield.material);
-    }
+    DetectorConstruction::ShieldArealDensity(config.shield);
     auto* detector = new DetectorConstruction(config);
     runManager.SetUserInitialization(detector);
     runManager.SetUserInitialization(new PhysicsList());

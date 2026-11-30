@@ -53,6 +53,10 @@ namespace {
         std::cout
             << "Usage: matTest [--events N] [--energy MEV] [--seed N] [--output FILE]\n"
             << "Shield: [--shield-material MATERIAL] [--shield-thickness-mm MM] [--shield-gap-mm MM]\n"
+            << "The default shield is three equal dummy layers (aluminium, polyethylene, polyimide).\n"
+            << "--shield-material selects a single-material reference or three_dummy_layers.\n"
+            << "--sweep runs the original MatTest energy and thickness grid for aluminium, HDPE,\n"
+            << "and the three dummy layers. --energy or --shield-thickness-mm selects one grid dimension value.\n"
             << "Beam: [--beam-target board|mcu|memory] [--beam-radius-mm MM]\n"
             << "Scoring: [--critical-charge-fc FC] [--collection-window-ps PS]\n"
             << "Replay: [--replay-event ID] [--replay-scenario unshielded|shielded]\n"
@@ -64,6 +68,10 @@ namespace {
 void ApplyCommandLineArguments(SimulationConfig& config, int argc, char* argv[])
 {
     bool radiusSpecified = false;
+    bool energySpecified = false;
+    bool thicknessSpecified = false;
+    bool materialSpecified = false;
+    bool sweep = false;
     for (int index = 1; index < argc; ++index) {
         const std::string option = argv[index];
         if (option == "--help") {
@@ -72,6 +80,10 @@ void ApplyCommandLineArguments(SimulationConfig& config, int argc, char* argv[])
         }
         if (option == "--vis") {
             config.run.interactive = true;
+            continue;
+        }
+        if (option == "--sweep") {
+            sweep = true;
             continue;
         }
         if (index + 1 == argc || argv[index + 1][0] == '\0') {
@@ -86,10 +98,13 @@ void ApplyCommandLineArguments(SimulationConfig& config, int argc, char* argv[])
             config.run.randomSeed = ReadInteger(option, value);
         } else if (option == "--energy") {
             config.beam.energy = ReadFiniteNumber(option, value) * MeV;
+            energySpecified = true;
         } else if (option == "--shield-material") {
             config.shield.material = value;
+            materialSpecified = true;
         } else if (option == "--shield-thickness-mm") {
             config.shield.thickness = ReadFiniteNumber(option, value) * mm;
+            thicknessSpecified = true;
         } else if (option == "--shield-gap-mm") {
             config.shield.distanceToDetector = ReadFiniteNumber(option, value) * mm;
         } else if (option == "--beam-radius-mm") {
@@ -115,6 +130,28 @@ void ApplyCommandLineArguments(SimulationConfig& config, int argc, char* argv[])
     config.beam.sampleShieldFace = targetBoard && !radiusSpecified;
     if (!targetBoard && !radiusSpecified) {
         config.beam.radius = 0.5 * mm;
+    }
+    if (sweep) {
+        if (materialSpecified || config.run.interactive || !config.run.visualizationMacro.empty()
+            || config.electronics.replayEvent >= 0) {
+            throw std::invalid_argument("--sweep runs all three shield configurations in batch mode.");
+        }
+        // The local MatTest driver swept these energies and shield thicknesses.
+        config.run.sweepEnergies = {10 * MeV, 25 * MeV, 50 * MeV, 100 * MeV, 300 * MeV};
+        if (energySpecified) {
+            config.run.sweepEnergies = {config.beam.energy};
+        }
+        if (thicknessSpecified) {
+            if (config.shield.thickness <= 0) {
+                throw std::invalid_argument("--sweep requires positive shield thickness.");
+            }
+            config.run.sweepThicknesses = {config.shield.thickness};
+        } else {
+            for (int depthMm = 20; depthMm <= 150; depthMm += 5) {
+                config.run.sweepThicknesses.push_back(depthMm * mm);
+            }
+            config.shield.thickness = config.run.sweepThicknesses.back();
+        }
     }
     ConfigureElectronics(config);
 }

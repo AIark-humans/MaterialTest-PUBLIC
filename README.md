@@ -20,7 +20,7 @@ HELIOS is a flexible, multilayer radiation-shielding material. The original simu
 
 I used Geant4 to model proton transport through the shielding and score absorbed dose and concentrated energy deposition in the detector.
 
-The individual sample CSVs cover **10, 25, 50, 100, 150, and 300 MeV** protons. Most cover 2–15 cm shield thicknesses; the 150 MeV file extends to 20 cm. The original simulation driver swept 10, 25, 50, 100, and 300 MeV, using **100,000 primary protons per run**.
+The individual sample CSVs cover **10, 25, 50, 100, 150, and 300 MeV** protons. Most cover 2–15 cm shield thicknesses; the 150 MeV file extends to 20 cm. The earlier public simulation driver swept 10, 25, 50, 100, and 300 MeV using **100,000 primary protons per run**.
 
 The original detector used two measurements.
 
@@ -47,13 +47,23 @@ The underlying data are in [Data/](Data/), including [combined_output.csv](Data/
 
 The Geant4 model uses a populated 80 × 55 mm four-layer PCB. Sensitive silicon cells in the microcontroller and memory register single-event upset (SEU) candidates when estimated collected charge reaches 0.20 fC within 100 ps under the default settings.
 
-![Simulated PCB with mounted components, copper traces, and the shield outlined in blue.](assets/pcb/pcb-model.png)
+### Three dummy shield layers
 
-*The blue outline marks the shield. Purple regions show the silicon dies.*
+The public `matTest` uses three equal-thickness dummy layers. The default 3 mm stack is 2 mm in front of the PCB. The table lists the layers in beam order.
 
-![Cyan proton track through the shield and into the PCB's memory die.](assets/pcb/pcb-proton-event.png)
+| Layer | Geant4 material | Default thickness |
+| --- | --- | ---: |
+| 1 | Aluminium (`G4_Al`) | 1 mm |
+| 2 | Polyethylene (`G4_POLYETHYLENE`) | 1 mm |
+| 3 | Polyimide (`G4_KAPTON`) | 1 mm |
 
-*In this recorded replay, a modeled memory cell crossed the upset threshold.*
+![Simulated PCB behind three dummy shield layers, outlined in blue, gold, and teal.](assets/pcb/pcb-model.png)
+
+*The coloured outlines mark the three dummy layers. Purple regions show the silicon dies.*
+
+![Cyan proton track through the three dummy layers and into the PCB's memory die.](assets/pcb/pcb-proton-event.png)
+
+*In this 40 MeV replay, a modeled memory cell crossed the upset threshold.*
 
 ### Build and run
 
@@ -67,9 +77,19 @@ cmake --build build --config Release
 
 With Visual Studio on Windows, run `.\build\Release\matTest.exe` with the same arguments.
 
-By default, `matTest` compares the bare board with a 3 mm aluminium shield. `electronics_upsets.csv` reports candidate counts and probabilities for the board, MCU, and memory. `electronics_upsets_candidates.csv` records the cells and particle steps that crossed the threshold.
+The default run compares a bare PCB with the dummy stack. `electronics_upsets.csv` identifies the dummy shield as `three_dummy_layers` and reports the layer count, material order, and upset statistics. `electronics_upsets_candidates.csv` records the cells and particle steps that crossed the threshold. Use `--shield-material G4_Al` or `--shield-material HDPE` for a single-material comparison.
 
-Use `--vis` to open the board viewer. To replay the event pictured above, pass `--beam-target memory --replay-event 34 --replay-scenario shielded --vis` with the default shield settings. Run `matTest --help` for all options.
+Run `matTest --vis` to open the board viewer. To replay the event pictured above, use `--beam-target memory --replay-event 1 --replay-scenario shielded --vis` with the default shield settings.
+
+### Original Material Test sweep
+
+The `--sweep` mode uses the energy and thickness grid from my local `matTest` driver. It compares aluminium, HDPE, and the three dummy layers at 10, 25, 50, 100, and 300 MeV and 20–150 mm total shield thickness in 5 mm increments. The measured quantities in this PCB sweep are upset candidates and their probabilities.
+
+This example runs the three shield configurations at 100 MeV and 25 mm total thickness.
+
+```sh
+./build/matTest --sweep --energy 100 --shield-thickness-mm 25 --events 1000 --output pcb_sweep.csv
+```
 
 ## Contributions
 
@@ -93,6 +113,6 @@ I primarily handled **simulation and computational modelling**: building the Gea
 
 ## Public-Source Scope
 
-This is a partial research-code release. The original public release intentionally omitted `construction.cc` and `construction.hh`, along with `costGraph.py`.
+The actual HELIOS composite specification and geometry are stored locally on my computer in the original Material Test project. This repository contains the public PCB model, the dummy shield stack, and historical study data.
 
 For a separate simulation repository with material definitions and a fuller analysis workflow, see my [flexible-polymer shielding study](https://github.com/AIark-humans/Aerospace-Radiation-Shielding-Sim-And-Analysis-).

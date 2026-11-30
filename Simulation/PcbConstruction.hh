@@ -10,6 +10,7 @@
 class G4LogicalVolume;
 class G4Material;
 class UpsetDetector;
+struct ShieldConfig;
 struct SimulationConfig;
 
 class DetectorConstruction : public G4VUserDetectorConstruction {
@@ -19,11 +20,13 @@ public:
     G4VPhysicalVolume* Construct() override;
     void ConstructSDandField() override;
 
-    void SetShieldThickness(G4double thickness);
+    void SetShieldMaterialAndThickness(const G4String& material, G4double thickness);
     UpsetDetector& GetUpsetDetector() const;
-    static G4Material* BuildShieldMaterial(const G4String& material);
+    static G4double ShieldArealDensity(const ShieldConfig& shield);
 
 private:
+    static G4Material* BuildShieldMaterial(const G4String& material);
+
     SimulationConfig& fConfig;
     std::vector<G4LogicalVolume*> fSensitiveCells;
     UpsetDetector* fUpsetDetector = nullptr;

@@ -7,6 +7,6 @@ struct SimulationConfig;
 
 void ConfigureElectronics(SimulationConfig& config);
 void RunElectronicsStudy(G4RunManager& runManager, DetectorConstruction& detector,
-                         const SimulationConfig& config);
+                         SimulationConfig& config);
 
 #endif

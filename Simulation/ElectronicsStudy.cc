@@ -1,7 +1,6 @@
 #include "ElectronicsStudy.hh"
 
 #include "G4GeometryTolerance.hh"
-#include "G4Material.hh"
 #include "G4RunManager.hh"
 #include "SimulationConfig.hh"
 #include "detector.hh"
@@ -12,9 +11,29 @@
 #include <fstream>
 #include <iomanip>
 #include <stdexcept>
-#include <vector>
 
 namespace {
+	constexpr const char* kSweepMaterials[]{ "G4_Al", "HDPE", kDummyShield };
+
+	G4String ShieldLabel(const ShieldConfig& shield)
+	{
+		return shield.thickness > 0.0 ? shield.material : G4String("none");
+	}
+
+	void WriteShieldLayers(std::ostream& out, const ShieldConfig& shield)
+	{
+		const auto count = shield.LayerCount();
+		out << ',' << count << ',';
+		if (count == kDummyLayerMaterials.size()) {
+			out << kDummyLayerMaterials.front();
+			for (std::size_t layer = 1; layer < count; ++layer) {
+				out << '|' << kDummyLayerMaterials[layer];
+			}
+		} else if (count == 1) {
+			out << shield.material;
+		}
+	}
+
 	void WriteCounts(std::ostream& out, const SimulationConfig& config, const char* scenario,
 	                 G4double arealDensity, const UpsetDetector& scorer, const char* device,
 	                 const UpsetCounts& counts)
@@ -23,7 +42,7 @@ namespace {
 		const auto faceBeam = config.beam.sampleShieldFace;
 		const char* circularShape = config.beam.radius > 0.0 ? "disk" : "pencil";
 		out << scenario << ',' << device << ','
-		    << (config.shield.thickness > 0.0 ? config.shield.material : "none") << ','
+		    << ShieldLabel(config.shield) << ','
 		    << config.shield.thickness / mm << ',' << arealDensity / (g / cm2) << ','
 		    << config.shield.distanceToDetector / mm << ',' << config.beam.energy / MeV << ','
 		    << config.electronics.beamTarget << ',' << config.beam.radius / mm << ','
@@ -33,10 +52,12 @@ namespace {
 		    << counts.candidateCells << ',' << static_cast<G4double>(counts.eventsWithCandidate) / events << ','
 		    << (faceBeam ? "rectangle" : circularShape) << ','
 		    << (faceBeam ? config.shield.width / mm : 0.0) << ','
-		    << (faceBeam ? config.shield.height / mm : 0.0) << '\n';
+		    << (faceBeam ? config.shield.height / mm : 0.0);
+		WriteShieldLayers(out, config.shield);
+		out << '\n';
 	}
 
-	void WriteCandidates(std::ostream& out, const char* scenario,
+	void WriteCandidates(std::ostream& out, const SimulationConfig& config, const char* scenario,
 	                     const std::vector<UpsetCandidate>& candidates)
 	{
 		for (const auto& candidate : candidates) {
@@ -49,7 +70,8 @@ namespace {
 			    << candidate.secondaryIonizingEnergy / keV << ',' << trigger.energy / keV << ','
 			    << trigger.trackId << ',' << trigger.parentId << ',' << trigger.stepNumber << ','
 			    << trigger.particle << ',' << trigger.creatorProcess << ',' << trigger.creationVolume << ','
-			    << trigger.stepProcess << '\n';
+			    << trigger.stepProcess << ',' << ShieldLabel(config.shield) << ','
+			    << config.shield.thickness / mm << ',' << config.beam.energy / MeV << '\n';
 		}
 	}
 }
@@ -73,8 +95,8 @@ void ConfigureElectronics(SimulationConfig& config)
 		throw std::invalid_argument("Shield thickness and gap must be nonnegative and leave the source inside the world.");
 	}
 	const auto minThickness = 2 * G4GeometryTolerance::GetInstance()->GetSurfaceTolerance();
-	if (config.shield.thickness > 0.0 && config.shield.thickness < minThickness) {
-		throw std::invalid_argument("Shield thickness is below Geant4's geometry tolerance.");
+	if (config.shield.thickness > 0.0 && config.shield.thickness < minThickness * config.shield.LayerCount()) {
+		throw std::invalid_argument("Shield layer thickness is below Geant4's geometry tolerance.");
 	}
 	if (config.electronics.criticalChargeFc <= 0.0 || config.electronics.collectionWindow <= 0.0) {
 		throw std::invalid_argument("Critical charge and collection window must be positive.");
@@ -92,7 +114,7 @@ void ConfigureElectronics(SimulationConfig& config)
 }
 
 void RunElectronicsStudy(G4RunManager& runManager, DetectorConstruction& detector,
-                         const SimulationConfig& config)
+                         SimulationConfig& config)
 {
 	const std::filesystem::path summaryPath{std::string(config.run.outputCsvFilename)};
 	const auto candidatesPath = summaryPath.parent_path() / (summaryPath.stem().string() + "_candidates.csv");
@@ -108,27 +130,22 @@ void RunElectronicsStudy(G4RunManager& runManager, DetectorConstruction& detecto
 	        << "scenario,device,shield_material,shield_thickness_mm,shield_areal_density_g_cm2,shield_gap_mm,"
 	        << "proton_energy_MeV,beam_target,beam_radius_mm,beam_source_z_mm,random_seed,critical_charge_fC,"
 	        << "collection_window_ps,primaries,events_with_cell_deposit,events_with_seu_candidate,"
-	        << "seu_candidate_cells,candidate_probability_per_primary,beam_shape,beam_width_mm,beam_height_mm\n";
+	        << "seu_candidate_cells,candidate_probability_per_primary,beam_shape,beam_width_mm,beam_height_mm,"
+	        << "shield_layer_count,shield_layer_materials_upstream_to_downstream\n";
 	candidates << std::setprecision(12)
 	           << "scenario,event_id,device,row,column,trigger_step_end_ps,x_um,y_um,z_um,collected_charge_fC,"
 	           << "primary_ionizing_keV,secondary_ionizing_keV,trigger_step_ionizing_keV,track_id,parent_id,"
-	           << "track_step,particle,creator_process,creation_volume,step_defining_process\n";
+	           << "track_step,particle,creator_process,creation_volume,step_defining_process,"
+	           << "shield_material,shield_thickness_mm,proton_energy_MeV\n";
 
-	const G4String material = config.shield.material;
-	std::vector<G4double> thicknesses{0.0};
-	if (config.shield.thickness > 0.0) {
-		thicknesses.push_back(config.shield.thickness);
-	}
-	for (const auto thickness : thicknesses) {
-		const bool shielded = thickness > 0.0;
-		const char* scenario = shielded ? "shielded" : "unshielded";
-		const auto arealDensity = shielded
-			? thickness * DetectorConstruction::BuildShieldMaterial(material)->GetDensity() : 0.0;
-		detector.SetShieldThickness(thickness);
+	const auto runCase = [&](const char* scenario) {
+		const auto arealDensity = DetectorConstruction::ShieldArealDensity(config.shield);
 		runManager.Initialize();
 		auto& scorer = detector.GetUpsetDetector();
 		scorer.ResetRun();
-		G4cout << "Running " << scenario << " electronics scenario" << G4endl;
+		G4cout << "Running " << scenario << " electronics scenario with "
+		       << ShieldLabel(config.shield) << ", "
+		       << config.shield.thickness / mm << " mm at " << config.beam.energy / MeV << " MeV" << G4endl;
 		runManager.BeamOn(config.run.numberOfEvents);
 		if (scorer.EventCount() != config.run.numberOfEvents) {
 			throw std::runtime_error(std::string("Incomplete electronics run for ") + scenario);
@@ -138,9 +155,31 @@ void RunElectronicsStudy(G4RunManager& runManager, DetectorConstruction& detecto
 			WriteCounts(summary, config, scenario, arealDensity, scorer, ElectronicsBoard::kDigitalDevices[device],
 			            scorer.DeviceCounts()[device]);
 		}
-		WriteCandidates(candidates, scenario, scorer.Candidates());
+		WriteCandidates(candidates, config, scenario, scorer.Candidates());
 		G4cout << scenario << " " << scorer.BoardCounts().eventsWithCandidate << " of " << scorer.EventCount()
 		       << " primary events had an SEU candidate" << G4endl;
+	};
+
+	if (config.run.sweepEnergies.empty()) {
+		const auto material = config.shield.material;
+		const auto thickness = config.shield.thickness;
+		detector.SetShieldMaterialAndThickness(material, 0.0);
+		runCase("unshielded");
+		if (thickness > 0.0) {
+			detector.SetShieldMaterialAndThickness(material, thickness);
+			runCase("shielded");
+		}
+	} else {
+		for (const auto energy : config.run.sweepEnergies) {
+			config.beam.energy = energy;
+			for (const auto* material : kSweepMaterials) {
+				for (const auto thickness : config.run.sweepThicknesses) {
+					detector.SetShieldMaterialAndThickness(material, thickness);
+					ConfigureElectronics(config);
+					runCase("shielded");
+				}
+			}
+		}
 	}
 	summary.close();
 	candidates.close();

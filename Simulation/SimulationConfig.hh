@@ -6,14 +6,30 @@
 #include "G4ThreeVector.hh"
 #include "G4Types.hh"
 
+#include <array>
+#include <vector>
+
 inline constexpr G4double kWorldHalfLength = 0.5 * m;
+inline constexpr char kDummyShield[] = "three_dummy_layers";
+// Public example materials, ordered in the direction of the beam.
+inline constexpr std::array<const char*, 3> kDummyLayerMaterials{
+    "G4_Al", "G4_POLYETHYLENE", "G4_KAPTON"
+};
 
 struct ShieldConfig {
-    G4String material = "G4_Al";
+    G4String material = kDummyShield;
     G4double thickness = 3 * mm;
     G4double width = 90 * mm;
     G4double height = 65 * mm;
     G4double distanceToDetector = 2 * mm;
+
+    std::size_t LayerCount() const
+    {
+        if (thickness == 0.0) {
+            return 0;
+        }
+        return material == kDummyShield ? kDummyLayerMaterials.size() : 1;
+    }
 };
 
 struct BeamConfig {
@@ -39,6 +55,8 @@ struct RunConfig {
     long randomSeed = 12345;
     bool interactive = false;
     G4String visualizationMacro;
+    std::vector<G4double> sweepEnergies;
+    std::vector<G4double> sweepThicknesses;
 };
 
 struct SimulationConfig {
