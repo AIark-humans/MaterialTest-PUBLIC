@@ -37,13 +37,13 @@ The original detector used two measurements.
 
 ## Results
 
-**At 100 MeV, HELIOS yielded approximately 47.3% lower summed dose and 40.7% fewer flagged energy-deposition steps than HDPE** across the archived shield-thickness grid. These are unweighted simulation comparisons for this energy and geometry, not mission-spectrum predictions.
+HELIOS reduced both summed absorbed dose and high-risk energy-deposition events relative to HDPE at selected tested proton energies (50, 100, and 150 MeV). **At 100 MeV, HELIOS yielded approximately 47.3% lower summed dose and 40.7% fewer flagged energy-deposition steps than HDPE** across the archived shield-thickness grid. These are unweighted simulation comparisons for the tested configurations, not mission-spectrum predictions.
 
 ![Dose versus shield thickness for the three material comparisons at 100 MeV.](Graphs/plot_Rad_100MeV.png)
 
 *The 100 MeV plot shows how dose changes with thickness, rather than combining the whole dataset into one value.*
 
-The reported reductions are specific to 100 MeV; at the upper tested energy of 300 MeV, neither metric improved relative to HDPE. The 300 MeV outputs are not included in this public snapshot; no advantage at that energy is claimed.
+Performance was energy-dependent: neither metric improved relative to HDPE at 10, 25, or 300 MeV. The 300 MeV outputs are retained in the private research archive.
 
 The underlying data are in [Data/](Data/), including [combined_output.csv](Data/combined_output.csv), which combines only the selected public energies and identifies each row's proton energy. The remaining energy-specific comparisons are in [Graphs/](Graphs/).
 
