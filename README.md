@@ -2,7 +2,7 @@
 
 HELIOS is a flexible multilayer radiation shield developed to protect spacecraft electronics from energetic particles. I developed the Geant4 radiation-transport simulation and computational analysis workflow to compare the energy deposited behind different shielding materials. **Pratyush Senthil** focused on manufacturability.
 
-HELIOS stands for **Hydrogel Enhancing Layer Integrated Orbital Shield**. This public repository contains selected archived simulation data and the Python scripts I used to visualize the results.
+HELIOS stands for **Hydrogel Enhancing Layer Integrated Orbital Shield**. This public repository contains archived simulation data and the Python scripts I used to visualize the results.
 
 ## Recognition
 
@@ -28,7 +28,7 @@ HELIOS is a flexible, multilayer radiation-shielding material. The original simu
 
 I used Geant4 to model proton transport through the shielding and score absorbed dose and concentrated energy deposition in the detector.
 
-The selected public sample CSVs cover **10, 25, 50, 100, and 150 MeV** protons. The full study also tested 300 MeV; its raw outputs are retained in the private research archive rather than this public snapshot. Most cover 2–15 cm shield thicknesses; the 150 MeV file extends to 20 cm. The original simulation driver swept 10, 25, 50, 100, and 300 MeV using **100,000 primary protons per run**.
+The public sample CSVs cover **10, 25, 50, 100, 150, and 300 MeV** protons. Most cover 2–15 cm shield thicknesses; the 150 MeV file extends to 20 cm. The original simulation driver swept 10, 25, 50, 100, and 300 MeV using **100,000 primary protons per run**.
 
 The original detector used two measurements.
 
@@ -43,16 +43,16 @@ HELIOS reduced both summed absorbed dose and high-risk energy-deposition events 
 
 *The 100 MeV plot shows how dose changes with thickness, rather than combining the whole dataset into one value.*
 
-Performance was energy-dependent: neither metric improved relative to HDPE at 10, 25, or 300 MeV. The 300 MeV outputs are retained in the private research archive.
+Performance was energy-dependent: neither metric improved relative to HDPE at 10, 25, or 300 MeV. The [300 MeV outputs](Data/official_proton_300MeV.csv) are included for comparison.
 
-The underlying data are in [Data/](Data/), including [combined_output.csv](Data/combined_output.csv), which combines only the selected public energies and identifies each row's proton energy. The remaining energy-specific comparisons are in [Graphs/](Graphs/).
+The underlying data are in [Data/](Data/), including [combined_output.csv](Data/combined_output.csv), which combines the six public energy-specific CSVs and identifies each row's proton energy. The remaining energy-specific comparisons are in [Graphs/](Graphs/).
 
 ## Repository Structure
 
 | Folder | Purpose |
 | --- | --- |
-| [Data/](Data/) | Selected sample CSV outputs and their combined dataset |
-| [Scripts/](Scripts/) | Python scripts for selected-data bar charts and dose-versus-thickness plots |
+| [Data/](Data/) | Sample CSV outputs and their combined dataset |
+| [Scripts/](Scripts/) | Python scripts for aggregate bar charts and dose-versus-thickness plots |
 | [Graphs/](Graphs/) | Saved dose and high-risk-event comparisons |
 
 ## Public-Source Scope
