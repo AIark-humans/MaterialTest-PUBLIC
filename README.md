@@ -39,7 +39,14 @@ The original detector used two measurements.
 
 **Across the 50, 100, and 150 MeV simulation datasets, HELIOS reduced summed absorbed dose by approximately 40% (39.77%) and high-risk energy-deposition events by approximately 38% (37.59%) relative to HDPE.** These figures compare the pooled totals across the archived thickness configurations at those three energies, where both metrics improved, rather than averaging the individual percentage reductions.
 
-At 100 MeV alone, HELIOS yielded 47.3% lower summed dose and 40.7% fewer flagged energy-deposition steps than HDPE. These are unweighted simulation comparisons, not mission-spectrum predictions.
+| Proton energy | Absorbed dose reduction vs. HDPE | High-risk event reduction vs. HDPE |
+| --- | ---: | ---: |
+| 50 MeV | 97.00% | 95.03% |
+| 100 MeV | 47.29% | 40.69% |
+| 150 MeV | 37.00% | 33.23% |
+| **Aggregate (50, 100, 150 MeV)** | **39.77%** | **37.59%** |
+
+HELIOS outperformed HDPE on both summed absorbed dose and high-risk event count at each of these three tested energies, across the archived thickness configurations. The aggregate is calculated as `100 × (1 − total HELIOS / total HDPE)` separately for each metric; it is not the arithmetic mean of the three percentages. These are unweighted simulation comparisons, not mission-spectrum predictions.
 
 ![Dose versus shield thickness for the three material comparisons at 100 MeV.](Graphs/plot_Rad_100MeV.png)
 
