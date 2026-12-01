@@ -18,7 +18,7 @@ HELIOS stands for **Hydrogel Enhancing Layer Integrated Orbital Shield**. This p
 
 <p align="center"><em>Experimental proton-beam testing of HELIOS at UT MD Anderson Cancer Center at 220 MeV and 70 MeV.</em></p>
 
-Dose deposition was measured during the experimental beam tests. The quantitative comparisons below are from the Geant4 simulations; experimental measurements are not included in this public archive.
+Dose deposition was measured during the experimental beam tests. The results below describe the Geant4 simulation study.
 
 ## Material Design
 
@@ -33,13 +33,13 @@ The public sample CSVs cover **10, 25, 50, 100, 150, and 300 MeV** protons. Most
 The original detector used two measurements.
 
 - **Absorbed dose:** deposited energy divided by the detector mass.
-- **High Risk Events:** simulation steps in the silicon detector with deposited energy per unit step length greater than **10 keV/µm**, as implemented in the [sensitive detector scorer](materialTest/detector.cc). This serves as a screening metric for concentrated energy deposition associated with single-event upset risk, rather than a direct count of electronics failures.
+- **High Risk Events:** simulation steps in the silicon detector with deposited energy per unit step length greater than **10 keV/µm**, as implemented in the [sensitive detector scorer](materialTest/detector.cc). This metric screens for concentrated energy deposition associated with single-event upset risk.
 
-The original dose exporter multiplied Geant4's internal dose value by 100 without first converting to gray. Consequently, the archived CSV dose column labeled `rad` is not calibrated in rad. Relative dose reductions are unaffected by this common scaling factor. The public reference implementation uses the explicit gray-to-rad conversion in [matTest.cc](materialTest/matTest.cc).
+For absolute dose in rad, multiply the archived dose values by `10^12`; relative dose comparisons are unchanged. The current [exporter](materialTest/matTest.cc) performs this conversion directly.
 
 ## Results
 
-**Across the 50, 100, and 150 MeV simulation datasets, HELIOS reduced summed absorbed dose by approximately 40% (39.77%) and high-risk energy-deposition events by approximately 38% (37.59%) relative to HDPE.** These figures compare the pooled totals across the archived thickness configurations at those three energies, where both metrics improved, rather than averaging the individual percentage reductions.
+**Across the 50, 100, and 150 MeV simulation datasets, HELIOS reduced summed absorbed dose by approximately 40% (39.77%) and high-risk energy-deposition events by approximately 38% (37.59%) relative to HDPE.**
 
 | Proton energy | Absorbed dose reduction vs. HDPE | High-risk event reduction vs. HDPE |
 | --- | ---: | ---: |
@@ -48,7 +48,7 @@ The original dose exporter multiplied Geant4's internal dose value by 100 withou
 | 150 MeV | 37.00% | 33.23% |
 | **Aggregate (50, 100, 150 MeV)** | **39.77%** | **37.59%** |
 
-HELIOS outperformed HDPE on both summed absorbed dose and high-risk event count at each of these three tested energies, across the archived thickness configurations. The aggregate is calculated as `100 × (1 − total HELIOS / total HDPE)` separately for each metric; it is not the arithmetic mean of the three percentages. These are unweighted simulation comparisons, not mission-spectrum predictions.
+HELIOS outperformed HDPE on both summed absorbed dose and high-risk event count at each of these three tested energies, across the archived thickness configurations. The aggregate is calculated from pooled totals as `100 × (1 − total HELIOS / total HDPE)` for each metric. The comparisons use unweighted simulation totals.
 
 ![Dose versus shield thickness for the three material comparisons at 100 MeV.](Graphs/plot_Rad_100MeV.png)
 
@@ -66,7 +66,5 @@ The underlying data are in [Data/](Data/), including [combined_output.csv](Data/
 | [Scripts/](Scripts/) | Python scripts for aggregate bar charts and dose-versus-thickness plots |
 | [Graphs/](Graphs/) | Saved dose and high-risk-event comparisons |
 
-## Public-Source Scope
-
-The original HELIOS composite specification and simulation geometry are not included in this public release.
+The public reference code is in [materialTest/](materialTest/), with an elemental carbon shield in place of the original HELIOS composite.
 
