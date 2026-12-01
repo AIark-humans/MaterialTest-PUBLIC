@@ -37,13 +37,15 @@ The original detector used two measurements.
 
 ## Results
 
-HELIOS reduced both summed absorbed dose and high-risk energy-deposition events relative to HDPE at selected tested proton energies (50, 100, and 150 MeV). **At 100 MeV, HELIOS yielded approximately 47.3% lower summed dose and 40.7% fewer flagged energy-deposition steps than HDPE** across the archived shield-thickness grid. These are unweighted simulation comparisons for the tested configurations, not mission-spectrum predictions.
+**Across the 50, 100, and 150 MeV simulation datasets, HELIOS reduced summed absorbed dose by approximately 40% (39.77%) and high-risk energy-deposition events by approximately 38% (37.59%) relative to HDPE.** These figures compare the pooled totals across the archived thickness configurations at those three energies, where both metrics improved, rather than averaging the individual percentage reductions.
+
+At 100 MeV alone, HELIOS yielded 47.3% lower summed dose and 40.7% fewer flagged energy-deposition steps than HDPE. These are unweighted simulation comparisons, not mission-spectrum predictions.
 
 ![Dose versus shield thickness for the three material comparisons at 100 MeV.](Graphs/plot_Rad_100MeV.png)
 
 *The 100 MeV plot shows how dose changes with thickness, rather than combining the whole dataset into one value.*
 
-Performance was energy-dependent: neither metric improved relative to HDPE at 10, 25, or 300 MeV. The [300 MeV outputs](Data/official_proton_300MeV.csv) are included for comparison.
+Performance was energy-dependent: neither metric improved relative to HDPE at 10, 25, or 300 MeV. Across all six energy datasets, the pooled reductions were 26.2% in dose and 29.4% in high-risk events. The [300 MeV outputs](Data/official_proton_300MeV.csv) are included for comparison.
 
 The underlying data are in [Data/](Data/), including [combined_output.csv](Data/combined_output.csv), which combines the six public energy-specific CSVs and identifies each row's proton energy. The remaining energy-specific comparisons are in [Graphs/](Graphs/).
 
