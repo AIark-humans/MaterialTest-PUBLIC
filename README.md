@@ -33,7 +33,9 @@ The public sample CSVs cover **10, 25, 50, 100, 150, and 300 MeV** protons. Most
 The original detector used two measurements.
 
 - **Absorbed dose:** deposited energy divided by the detector mass.
-- **High Risk Events:** the original CSV label for simulation steps exceeding a specified energy-deposition-per-unit-length threshold. This is a screening metric for concentrated energy deposition, rather than a direct count of electronics failures. The original scorer is not included in this release, so the numerical threshold and its units remain unverified. The archived dose labels and conversions likewise have not been independently verified.
+- **High Risk Events:** simulation steps in the silicon detector with deposited energy per unit step length greater than **10 keV/µm**, as implemented in the [sensitive detector scorer](materialTest/detector.cc). This serves as a screening metric for concentrated energy deposition associated with single-event upset risk, rather than a direct count of electronics failures.
+
+The original dose exporter multiplied Geant4's internal dose value by 100 without first converting to gray. Consequently, the archived CSV dose column labeled `rad` is not calibrated in rad. Relative dose reductions are unaffected by this common scaling factor. The public reference implementation uses the explicit gray-to-rad conversion in [matTest.cc](materialTest/matTest.cc).
 
 ## Results
 
