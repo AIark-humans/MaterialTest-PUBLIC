@@ -57,6 +57,5 @@ The underlying data are in [Data/](Data/), including [combined_output.csv](Data/
 
 ## Public-Source Scope
 
-The original HELIOS composite specification and simulation geometry are not included in this public release. This repository contains the original study data and visualization scripts. The separate reference PCB transport model is now maintained under the [flexible-polymer shielding study](https://github.com/AIark-humans/Aerospace-Radiation-Shielding-Sim-And-Analysis-#electronics-radiation-transport-model); it does not reproduce the HELIOS composite.
+The original HELIOS composite specification and simulation geometry are not included in this public release.
 
-For a separate simulation repository with material definitions and a fuller analysis workflow, see my [flexible-polymer shielding study](https://github.com/AIark-humans/Aerospace-Radiation-Shielding-Sim-And-Analysis-).
