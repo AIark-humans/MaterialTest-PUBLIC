@@ -74,7 +74,7 @@ plot_bars(
     values=list(materials_rad_dict.values()),
     colors=COLORS,
     ylabel="Dose (Arad)",
-    title="Total Radiation Dose by Material",
+    title="Summed Dose (Selected 10–150 MeV Data)",
     unit_scale=1e18,
     filename="total_dose.png",
 )
@@ -84,7 +84,7 @@ plot_bars(
     values=list(materials_HRE_dict.values()),
     colors=COLORS,
     ylabel="High Risk Events (Thousands)",
-    title="Total High Risk Events by Material",
+    title="Summed High Risk Events (Selected 10–150 MeV Data)",
     unit_scale=1/1e3,
     filename="total_HRE.png",
 )
