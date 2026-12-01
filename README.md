@@ -10,17 +10,19 @@ HELIOS stands for **Hydrogel Enhancing Layer Integrated Orbital Shield**. This p
 - **[Greater Austin Regional Science & Engineering Fair](https://sciencefest.org/rackforms/output/forms/sfawdsecplcsch/placessecbyschool.php?Page=3):** 2nd Place in Materials Science.
 - **U.S. provisional patent application:** filed in January 2026.
 
-## Equipment setup
+## Experimental Proton-Beam Testing
 
 <p align="center">
-  <img src="assets/photos/helios-test-setup.jpg" alt="Radiation-testing equipment and instruments arranged for HELIOS" width="760">
+  <img src="assets/photos/helios-test-setup.jpg" alt="HELIOS proton-beam testing equipment at UT MD Anderson Cancer Center" width="760">
 </p>
 
-<p align="center"><em>Equipment setup for HELIOS; quantitative results below are from simulation.</em></p>
+<p align="center"><em>Experimental proton-beam testing of HELIOS at UT MD Anderson Cancer Center at 220 MeV and 70 MeV.</em></p>
+
+Dose deposition was measured during the experimental beam tests. The quantitative comparisons below are from the Geant4 simulations; experimental measurements are not included in this public archive.
 
 ## Material Design
 
-HELIOS is a flexible, multilayer radiation-shielding material. The original simulation compared it against HDPE and an aluminium baseline. The saved data show that comparison.
+HELIOS is a flexible, multilayer radiation-shielding material. The original simulation compared it against HDPE and a fixed 6 mm aluminium wall as a baseline. The aluminium thickness remained constant throughout the sweep; the thickness axis refers to the variable shielding configurations, not the aluminium wall.
 
 ## Methodology
 
@@ -31,7 +33,7 @@ The individual sample CSVs cover **10, 25, 50, 100, 150, and 300 MeV** protons. 
 The original detector used two measurements.
 
 - **Absorbed dose:** deposited energy divided by the detector mass.
-- **High Risk Events:** the original CSV label for simulation steps whose deposited energy per unit length exceeds **10 keV/µm**. This is a screening metric for concentrated energy deposition, rather than a direct count of electronics failures. The original scorer and dose-unit conversions are not included in this release; the legacy threshold and units require verification.
+- **High Risk Events:** the original CSV label for simulation steps exceeding a specified energy-deposition-per-unit-length threshold. This is a screening metric for concentrated energy deposition, rather than a direct count of electronics failures. The original scorer is not included in this release, so the numerical threshold and its units remain unverified. The archived dose labels and conversions likewise have not been independently verified.
 
 ## Results
 
