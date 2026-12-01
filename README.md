@@ -48,7 +48,9 @@ The original detector used two measurements.
 
 HELIOS outperformed HDPE on both summed absorbed dose and high-risk event count at each of these three tested energies, across the archived thickness configurations. The aggregate is calculated from pooled totals as `100 × (1 − total HELIOS / total HDPE)` for each metric. The comparisons use unweighted simulation totals.
 
-![Dose versus shield thickness for the three material comparisons at 100 MeV.](Graphs/plot_Rad_100MeV.svg)
+<p align="center">
+  <img src="Graphs/plot_Rad_100MeV.svg" alt="Dose versus shield thickness for the three material comparisons at 100 MeV.">
+</p>
 
 *The 100 MeV plot shows how dose changes with thickness, rather than combining the whole dataset into one value.*
 
