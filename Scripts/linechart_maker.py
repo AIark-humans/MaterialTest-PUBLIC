@@ -4,6 +4,7 @@ import matplotlib.pyplot as plt
 import matplotlib.font_manager as fm
 import glob
 import os
+from pathlib import Path
 
 fm._load_fontmanager(try_read_cache=False)
 
@@ -19,8 +20,8 @@ plt.rcParams.update({
     "axes.edgecolor":     GREY,
 })
 
-csv_files = glob.glob("../Data/*.csv")
-csv_files.remove("combined_output.csv")
+ROOT = Path(__file__).resolve().parent.parent
+csv_files = sorted(p for p in (ROOT / "Data").glob("*.csv") if p.name != "combined_output.csv")
 
 COLORS = ["#130059", "#00de22", "#a50000"]
 
@@ -30,7 +31,7 @@ for f in csv_files:
     raw = raw[raw[" Thickness (cm)"] <= 15]  # Cap at 15 here, before anything else
 
     materials = raw["Material"].unique()
-    num = "".join(char for char in f if char.isdigit())
+    num = "".join(char for char in f.name if char.isdigit())
 
     materials_rad_dict = {mat: [] for mat in materials}
     materials_HRE_dict = {mat: [] for mat in materials}
@@ -91,7 +92,7 @@ for f in csv_files:
     )
 
     plt.tight_layout()
-    plt.savefig(f"plot_Rad_{num}MeV.png", dpi=300, bbox_inches="tight")
+    plt.savefig(ROOT / "Graphs" / f"plot_Rad_{num}MeV.png", dpi=300, bbox_inches="tight")
     plt.show()
 
 
