@@ -1,8 +1,14 @@
 # HELIOS: Flexible Multilayer Radiation Shielding
 
-HELIOS is a flexible multilayer radiation shield developed to protect spacecraft electronics from energetic particles. My contribution focused on modelling the shield in Geant4 and analyzing the energy deposited behind different shielding materials. **Pratyush Senthil** focused on manufacturability.
+HELIOS is a flexible multilayer radiation shield developed to protect spacecraft electronics from energetic particles. I developed the Geant4 radiation-transport simulation and computational analysis workflow to compare the energy deposited behind different shielding materials. **Pratyush Senthil** focused on manufacturability.
 
 HELIOS stands for **Hydrogel Enhancing Layer Integrated Orbital Shield**. This public repository contains selected simulation source, sample data, and the Python scripts I used to visualize the results.
+
+## Recognition
+
+- **Texas Science & Engineering Fair:** 2nd Place in Materials Science.
+- **Greater Austin Regional Science & Engineering Fair:** 2nd Place in Materials Science.
+- **U.S. provisional patent application:** filed in January 2026.
 
 ## Test setup
 
@@ -20,7 +26,7 @@ HELIOS is a flexible, multilayer radiation-shielding material. The original simu
 
 I used Geant4 to model proton transport through the shielding and score absorbed dose and concentrated energy deposition in the detector.
 
-The individual sample CSVs cover **10, 25, 50, 100, 150, and 300 MeV** protons. Most cover 2–15 cm shield thicknesses; the 150 MeV file extends to 20 cm. The earlier public simulation driver swept 10, 25, 50, 100, and 300 MeV using **100,000 primary protons per run**.
+The individual sample CSVs cover **10, 25, 50, 100, 150, and 300 MeV** protons. Most cover 2–15 cm shield thicknesses; the 150 MeV file extends to 20 cm. The original simulation driver swept 10, 25, 50, 100, and 300 MeV using **100,000 primary protons per run**.
 
 The original detector used two measurements.
 
@@ -28,6 +34,8 @@ The original detector used two measurements.
 - **High Risk Events:** the original CSV label for simulation steps whose deposited energy per unit length exceeds **10 keV/µm**. This is a screening metric for concentrated energy deposition, rather than a direct count of electronics failures.
 
 ## Results
+
+The saved comparative data show lower aggregate absorbed dose and fewer flagged high-energy-deposition steps for HELIOS than for the HDPE and aluminium comparison materials across the included energies and thicknesses.
 
 ![Aggregate absorbed dose for aluminium, HDPE, and HELIOS in the included sample data.](Graphs/BarAggregate_Radiation.png)
 
@@ -47,9 +55,9 @@ The underlying data are in [Data/](Data/), including [combined_output.csv](Data/
 
 The Geant4 model uses a populated 80 × 55 mm four-layer PCB. Sensitive silicon cells in the microcontroller and memory register single-event upset (SEU) candidates when estimated collected charge reaches 0.20 fC within 100 ps under the default settings.
 
-### Three dummy shield layers
+### Reference multilayer shielding configuration
 
-The public `matTest` uses three equal-thickness dummy layers. The default 3 mm stack is 2 mm in front of the PCB. The table lists the layers in beam order.
+The public `matTest` uses three equal-thickness reference layers in place of the original HELIOS composite. The default 3 mm stack is 2 mm in front of the PCB. The table lists the layers in beam order.
 
 | Layer | Geant4 material | Default thickness |
 | --- | --- | ---: |
@@ -95,11 +103,6 @@ This example runs the three shield configurations at 100 MeV and 25 mm total thi
 
 I primarily handled **simulation and computational modelling**: building the Geant4 comparison, modelling shielding performance, and writing the Python scripts used to visualize the results. **Pratyush Senthil** focused on manufacturability.
 
-## Recognition
-
-- **Texas Science & Engineering Fair:** 2nd Place in Materials Science.
-- **Greater Austin Regional Science & Engineering Fair:** 2nd Place in Materials Science.
-- **U.S. provisional patent application:** filed in January 2026.
 
 ## Repository Structure
 
@@ -113,6 +116,6 @@ I primarily handled **simulation and computational modelling**: building the Gea
 
 ## Public-Source Scope
 
-The actual HELIOS composite specification and geometry are stored locally on my computer in the original Material Test project. This repository contains the public PCB model, the dummy shield stack, and historical study data.
+The original HELIOS composite specification and simulation geometry are not included in this public release. This repository contains the PCB model, reference shield stack, and original study data. The reference stack is not the HELIOS composite.
 
 For a separate simulation repository with material definitions and a fuller analysis workflow, see my [flexible-polymer shielding study](https://github.com/AIark-humans/Aerospace-Radiation-Shielding-Sim-And-Analysis-).
