@@ -32,10 +32,8 @@ The public sample CSVs cover **10, 25, 50, 100, 150, and 300 MeV** protons. Most
 
 The original detector used two measurements.
 
-- **Absorbed dose:** deposited energy divided by the detector mass.
+- **Absorbed dose (rad):** deposited energy divided by the detector mass.
 - **High Risk Events:** simulation steps in the silicon detector with deposited energy per unit step length greater than **10 keV/µm**, as implemented in the [sensitive detector scorer](materialTest/detector.cc). This metric screens for concentrated energy deposition associated with single-event upset risk.
-
-For absolute dose in rad, multiply the archived dose values by `10^12`; relative dose comparisons are unchanged. The current [exporter](materialTest/matTest.cc) performs this conversion directly.
 
 ## Results
 
@@ -50,7 +48,7 @@ For absolute dose in rad, multiply the archived dose values by `10^12`; relative
 
 HELIOS outperformed HDPE on both summed absorbed dose and high-risk event count at each of these three tested energies, across the archived thickness configurations. The aggregate is calculated from pooled totals as `100 × (1 − total HELIOS / total HDPE)` for each metric. The comparisons use unweighted simulation totals.
 
-![Dose versus shield thickness for the three material comparisons at 100 MeV.](Graphs/plot_Rad_100MeV.png)
+![Dose versus shield thickness for the three material comparisons at 100 MeV.](Graphs/plot_Rad_100MeV.svg)
 
 *The 100 MeV plot shows how dose changes with thickness, rather than combining the whole dataset into one value.*
 

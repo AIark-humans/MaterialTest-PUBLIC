@@ -62,7 +62,7 @@ def plot_bars(labels, values, colors, ylabel, title, unit_scale=1.0, filename="p
     ax.spines["left"].set_visible(False)
 
     plt.tight_layout()
-    if ylabel == "Dose (Arad)":
+    if ylabel == "Dose (µrad)":
         plt.savefig("BarAggregate_Radiation", dpi=300, bbox_inches="tight")  # Save BEFORE show
     else:
         plt.savefig("BarAggregate_HRE", dpi=300, bbox_inches="tight")
@@ -73,9 +73,9 @@ plot_bars(
     labels=list(materials_rad_dict.keys()),
     values=list(materials_rad_dict.values()),
     colors=COLORS,
-    ylabel="Dose (Arad)",
+    ylabel="Dose (µrad)",
     title="Summed Dose (10–300 MeV Data)",
-    unit_scale=1e18,
+    unit_scale=1e6,
     filename="total_dose.png",
 )
 
