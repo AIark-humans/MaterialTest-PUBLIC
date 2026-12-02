@@ -4,25 +4,27 @@ HELIOS is a flexible multilayer radiation shield developed to protect spacecraft
 
 HELIOS stands for **Hydrogel Enhancing Layer Integrated Orbital Shield**. This public repository contains archived simulation data and the Python scripts I used to visualize the results.
 
+[Experimental testing](#experimental-proton-beam-testing) · [Results](#results) · [Repository structure](#repository-structure)
+
 ## Recognition
 
-- **[Texas Science & Engineering Fair](https://txsef.tamu.edu/awards/2026-category-awards/):** 2nd Place in Materials Science.
-- **[Greater Austin Regional Science & Engineering Fair](https://sciencefest.org/rackforms/output/forms/sfawdsecplcsch/placessecbyschool.php?Page=3):** 2nd Place in Materials Science.
-- **U.S. provisional patent application:** filed in January 2026.
+- 2nd place in Materials Science at the [Texas Science & Engineering Fair](https://txsef.tamu.edu/awards/2026-category-awards/).
+- 2nd place in Materials Science at the [Greater Austin Regional Science & Engineering Fair](https://sciencefest.org/rackforms/output/forms/sfawdsecplcsch/placessecbyschool.php?Page=3).
+- U.S. provisional patent application filed in January 2026.
 
-## Experimental Proton-Beam Testing
+## Experimental proton-beam testing
 
 <p align="center">
-  <img src="assets/photos/helios-test-setup.jpg" alt="HELIOS proton-beam testing equipment at UT MD Anderson Cancer Center" width="760">
+  <a href="assets/photos/helios-test-setup.jpg"><img src="assets/photos/helios-test-setup.jpg" alt="HELIOS proton-beam testing equipment at UT MD Anderson Cancer Center" width="560"></a>
+  <br>
+  <em>Experimental proton-beam testing of HELIOS at UT MD Anderson Cancer Center at 220 MeV and 70 MeV.</em>
 </p>
-
-<p align="center"><em>Experimental proton-beam testing of HELIOS at UT MD Anderson Cancer Center at 220 MeV and 70 MeV.</em></p>
 
 Dose deposition was measured during the experimental beam tests. The results below describe the Geant4 simulation study.
 
-## Material Design
+## Material design
 
-HELIOS is a flexible, multilayer radiation-shielding material. The original simulation compared it against HDPE and a fixed 6 mm aluminium wall as a baseline. The aluminium thickness remained constant throughout the sweep; the thickness axis refers to the variable shielding configurations, not the aluminium wall.
+The original simulation compared HELIOS against HDPE and a fixed 6 mm aluminum wall as a baseline. The aluminum thickness remained constant throughout the sweep. The thickness axis refers to the variable shielding configurations.
 
 ## Methodology
 
@@ -49,22 +51,20 @@ The original detector used two measurements.
 HELIOS outperformed HDPE on both summed absorbed dose and high-risk event count at each of these three tested energies, across the archived thickness configurations. The aggregate is calculated from pooled totals as `100 × (1 − total HELIOS / total HDPE)` for each metric. The comparisons use unweighted simulation totals.
 
 <p align="center">
-  <img src="Graphs/plot_Rad_100MeV.svg" alt="Dose versus shield thickness for the three material comparisons at 100 MeV.">
+  <a href="Graphs/plot_Rad_100MeV.svg"><img src="Graphs/plot_Rad_100MeV.svg" alt="Dose versus shield thickness for the three material comparisons at 100 MeV" width="720"></a>
+  <br>
+  <em>Absorbed dose by shielding thickness at 100 MeV, shown at each thickness in the dataset.</em>
 </p>
-
-*The 100 MeV plot shows how dose changes with thickness, rather than combining the whole dataset into one value.*
 
 Performance was energy-dependent: neither metric improved relative to HDPE at 10, 25, or 300 MeV. Across all six energy datasets, the pooled reductions were 26.2% in dose and 29.4% in high-risk events. The [300 MeV outputs](Data/official_proton_300MeV.csv) are included for comparison.
 
-The underlying data are in [Data/](Data/), including [combined_output.csv](Data/combined_output.csv), which combines the six public energy-specific CSVs and identifies each row's proton energy. The remaining energy-specific comparisons are in [Graphs/](Graphs/).
+[`combined_output.csv`](Data/combined_output.csv) combines the six public energy-specific CSVs and identifies each row's proton energy.
 
-## Repository Structure
+## Repository structure
 
 | Folder | Purpose |
 | --- | --- |
 | [Data/](Data/) | Sample CSV outputs and their combined dataset |
 | [Scripts/](Scripts/) | Python scripts for aggregate bar charts and dose-versus-thickness plots |
-| [Graphs/](Graphs/) | Saved dose and high-risk-event comparisons |
-
-The public reference code is in [materialTest/](materialTest/), with an elemental carbon shield in place of the original HELIOS composite.
-
+| [Graphs/](Graphs/) | Saved energy-specific dose and high-risk-event comparisons |
+| [materialTest/](materialTest/) | Public reference code with an elemental carbon shield in place of the original HELIOS composite. See the [example documentation](materialTest/README.md). |

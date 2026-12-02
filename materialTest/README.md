@@ -2,6 +2,8 @@
 
 This Geant4 example sweeps aluminum (`G4_Al`), high-density polyethylene (0.961 g/cm³), and elemental carbon (`G4_C`) shields. Each shield is 40 cm × 40 cm and varies in thickness from 2 to 15 cm in 0.5 cm steps. A 5 cm vacuum gap separates the shield from a 60 cm × 60 cm × 5 cm elemental silicon (`G4_Si`) scoring block.
 
+[HELIOS project overview and archived results](../README.md)
+
 ## Build and run
 
 Use CMake 3.16 or newer, a C++17 compiler, and Geant4 with its physics datasets. On Windows, configure from an x64 developer command prompt.
