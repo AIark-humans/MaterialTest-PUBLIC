@@ -2,7 +2,7 @@
 
 My teammate Pratyush Senthil and I developed HELIOS, a flexible radiation shield for spacecraft electronics. I built the Geant4 radiation-transport model and analyzed the energy deposited behind the shield. Pratyush focused on manufacturability.
 
-**Preliminary physical tests at UT MD Anderson Cancer Center.** We exposed an early HELIOS prototype to 70 and 220 MeV proton beams and measured depth-dose profiles to characterize how far the protons traveled. The [preliminary range-shift comparison](#preliminary-range-shift-comparison) provides a starting point as we refine the prototype for more consistent fabrication.
+**Preliminary physical tests at UT MD Anderson Cancer Center.** We exposed an early HELIOS prototype to a 200.3 MeV proton beam and measured depth-dose profiles to characterize how far the protons traveled. The [preliminary range-shift comparison](#preliminary-range-shift-comparison) provides a starting point as we refine the prototype for more consistent fabrication.
 
 **Strongest simulated results: 50–150 MeV.** Pooling simulations at 50, 100, and 150 MeV, HELIOS cut absorbed dose by **40%** and high-risk energy-deposition events in silicon by **38%** versus high-density polyethylene (HDPE). It beat HDPE on both measures at each of the three sampled energies.
 
@@ -18,7 +18,7 @@ My teammate Pratyush Senthil and I developed HELIOS, a flexible radiation shield
   <em>Proton-beam testing of HELIOS at UT MD Anderson Cancer Center.</em>
 </p>
 
-Depth-dose profiles were measured using 200.3 MeV proton beam. For the range-shift comparison, we used the distal 90% dose point (R90), on the falling side of the Bragg peak. The water-equivalent thickness (WET) is the difference between R90 for the unshielded beam and R90 with the sample upstream of the water measurement. Dividing WET by sample areal density (bulk density × thickness) gives the range reduction per unit areal mass.
+Depth-dose profiles were measured using a 200.3 MeV proton beam. For the range-shift comparison, we used the distal 90% dose point (R90), on the falling side of the Bragg peak. The water-equivalent thickness (WET) is the difference between R90 for the unshielded beam and R90 with the sample upstream of the water measurement. Dividing WET by sample areal density (bulk density × thickness) gives the range reduction per unit areal mass.
 
 ### Preliminary range-shift comparison
 
