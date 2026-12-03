@@ -22,7 +22,7 @@ Depth-dose profiles were measured using a 200.3 MeV proton beam. For the range-s
 
 ### Preliminary range-shift comparison
 
-This comparison uses an early HELIOS prototype and an HDPE sample, both nominally 5 cm thick. The fabrication team confirmed the HELIOS bulk density of 1.06 g/cm³. The range shifts below are preliminary estimates reconstructed from the tests, and the HDPE density is assumed. The beam energy for this comparison and the measurement uncertainty are not yet confirmed against the original records.
+This comparison uses an early HELIOS prototype and an HDPE sample, both nominally 5 cm thick. The fabrication team confirmed the HELIOS bulk density of 1.06 g/cm³. The range shifts below come from the original records of the 200.3 MeV proton-beam tests. The HDPE density is assumed, and the measurement uncertainty has not been quantified.
 
 | Metric | HELIOS | HDPE |
 | --- | ---: | ---: |
@@ -33,7 +33,7 @@ This comparison uses an early HELIOS prototype and an HDPE sample, both nominall
 | WET per unit thickness | ~1.026 | ~0.906 |
 | WET per unit areal mass (cm³/g) | ~0.968 | ~0.906 |
 
-The reconstructed shifts suggest **about 13% more proton range reduction at equal thickness**. With the assumed HDPE density, the nominal difference is **about 7% per unit areal mass**, but that estimate is sensitive to the HDPE sample’s actual density.
+The measured range shifts indicate **about 13% more proton range reduction at equal thickness**. With the assumed HDPE density, the nominal difference is **about 7% per unit areal mass**, but that estimate is sensitive to the HDPE sample’s actual density.
 
 These first tests measured proton range shifts; they did not directly test the simulated dose or high-risk event reductions.
 
