@@ -2,13 +2,15 @@
 
 My teammate Pratyush Senthil and I developed HELIOS, a flexible radiation shield for spacecraft electronics. I built the Geant4 radiation-transport model and analyzed the energy deposited behind the shield. Pratyush focused on manufacturability.
 
-**Experimental stopping-power characterization:** We tested HELIOS with 70 and 220 MeV proton beams at UT MD Anderson Cancer Center, measuring depth-dose profiles and distal range shifts to characterize proton stopping performance. A follow-up experiment designed to mirror the Geant4 simulations is planned as the next stage.
+**Preliminary physical tests at UT MD Anderson Cancer Center.** We exposed an early HELIOS prototype to 70 and 220 MeV proton beams and measured depth-dose profiles to characterize how far the protons traveled. The [preliminary range-shift comparison](#preliminary-range-shift-comparison) provides a starting point as we refine the prototype for more consistent fabrication.
 
 **Strongest simulated results: 50–150 MeV.** Pooling simulations at 50, 100, and 150 MeV, HELIOS cut absorbed dose by **40%** and high-risk energy-deposition events in silicon by **38%** versus high-density polyethylene (HDPE). It beat HDPE on both measures at each of the three sampled energies.
 
-[Experimental testing](#experimental-proton-beam-testing) · [Results](#results) · [Repository structure](#repository-structure)
+[Preliminary beam tests](#preliminary-proton-beam-tests) · [Results](#results) · [Repository structure](#repository-structure)
 
-## Experimental proton-beam testing
+<a id="experimental-proton-beam-testing"></a>
+
+## Preliminary proton-beam tests
 
 <p align="center">
   <a href="assets/photos/helios-test-setup.jpg"><img src="assets/photos/helios-test-setup.jpg" alt="HELIOS proton-beam testing equipment at UT MD Anderson Cancer Center" width="560"></a>
@@ -18,9 +20,9 @@ My teammate Pratyush Senthil and I developed HELIOS, a flexible radiation shield
 
 Depth-dose profiles were measured using 70 and 220 MeV proton beams. For the range-shift comparison, we used the distal 90% dose point (R90), on the falling side of the Bragg peak. The water-equivalent thickness (WET) is the difference between R90 for the unshielded beam and R90 with the sample upstream of the water measurement. Dividing WET by sample areal density (bulk density × thickness) gives the range reduction per unit areal mass.
 
-### Preliminary experimental stopping-power comparison
+### Preliminary range-shift comparison
 
-An early HELIOS prototype was compared against HDPE at a nominal physical thickness of 5 cm. The prototype bulk density was confirmed by the fabrication team as 1.06 g/cm³. The following range shifts are reconstructed estimates pending reconciliation with the original beam-test records; the HDPE density is a working assumption.
+This comparison uses an early HELIOS prototype and an HDPE sample, both nominally 5 cm thick. The fabrication team confirmed the HELIOS bulk density of 1.06 g/cm³. The range shifts below are preliminary estimates reconstructed from the tests, and the HDPE density is assumed. The beam energy for this comparison and the measurement uncertainty are not yet confirmed against the original records.
 
 | Metric | HELIOS | HDPE |
 | --- | ---: | ---: |
@@ -31,11 +33,11 @@ An early HELIOS prototype was compared against HDPE at a nominal physical thickn
 | WET per unit thickness | ~1.026 | ~0.906 |
 | WET per unit areal mass (cm³/g) | ~0.968 | ~0.906 |
 
-On this preliminary reconstruction, HELIOS achieved approximately **13% greater proton range reduction at equal thickness** and **7% greater range reduction per unit areal mass** using the assumed HDPE density. The mass-normalized comparison depends on the actual HDPE density. The original depth-dose curves, corresponding beam energy, sample measurements and experimental uncertainty must be reconciled before treating these estimates as final experimental results.
+The reconstructed shifts suggest **about 13% more proton range reduction at equal thickness**. With the assumed HDPE density, the nominal difference is **about 7% per unit areal mass**, but that estimate is sensitive to the HDPE sample’s actual density.
 
-### Next stage: direct simulation validation
+### Next stage: improve fabrication and compare directly with simulation
 
-The beam tests characterize the prototype's effective proton stopping power relative to HDPE; they are not a direct validation of the simulated detector-dose or high-risk-event reductions reported below. A follow-up proton-beam experiment is planned to reproduce the original simulation conditions as closely as practicable, including the beam energies, shielding configurations and detector geometry. Its objective is to compare measured detector energy deposition and absorbed dose directly with Geant4 predictions, rather than infer agreement from the stopping-power measurements. Validation of the high-risk energy-deposition metric will depend on the capabilities of the experimental detector. Further prototype development will target fabrication consistency and mass-normalized stopping performance.
+The next prototype will prioritize more consistent fabrication. In follow-up beam tests, we plan to match the simulated beam energies, shielding configurations, and detector geometry as closely as practical so we can compare measured absorbed dose with Geant4 predictions. These first tests measured proton range shifts; they did not directly test the simulated dose or high-risk event reductions.
 
 ## Recognition
 
@@ -54,7 +56,7 @@ The table compares HELIOS with HDPE at each energy in its strongest simulated ra
 | 150 MeV | 37.00% | 33.23% |
 | **Aggregate (50, 100, 150 MeV)** | **39.77%** | **37.59%** |
 
-HELIOS outperformed HDPE on both summed absorbed dose and high-risk event count at each of these three tested energies, across the archived thickness configurations. The aggregate is calculated from pooled totals as `100 × (1 − total HELIOS / total HDPE)` for each metric. The comparisons use unweighted simulation totals.
+For HELIOS and HDPE, the archived [50 MeV](Data/official_proton_50MeV.csv), [100 MeV](Data/official_proton_100MeV.csv), and [150 MeV](Data/official_proton_150MeV.csv) files use matching thickness grids at each energy: 2–15 cm for 50 and 100 MeV (27 settings each) and 2–20 cm for 150 MeV (37 settings), in 0.5 cm steps. For each metric, the aggregate is `100 × (1 − total HELIOS / total HDPE)` across all 91 matched settings. No solar spectrum weights are applied.
 
 <p align="center">
   <a href="Graphs/plot_Rad_100MeV.svg"><img src="Graphs/plot_Rad_100MeV.svg" alt="Dose versus shield thickness for the three material comparisons at 100 MeV" width="720"></a>
@@ -76,7 +78,7 @@ The original simulation compared HELIOS against HDPE and a fixed 6 mm aluminum w
 
 I used Geant4 to model proton transport through the shielding and score absorbed dose and concentrated energy deposition in the detector.
 
-The public sample CSVs cover **10, 25, 50, 100, 150, and 300 MeV** protons. Most cover 2–15 cm shield thicknesses; the 150 MeV file extends to 20 cm. The original simulation driver swept 10, 25, 50, 100, and 300 MeV using **100,000 primary protons per run**.
+The public sample CSVs cover **10, 25, 50, 100, 150, and 300 MeV** protons. Most cover 2–15 cm shield thicknesses; the 150 MeV file extends to 20 cm. The original simulation driver swept 10, 25, 50, 100, and 300 MeV using **100,000 primary protons per run**. The archived 150 MeV output is included as data; that energy is not in the original driver’s sweep.
 
 The original detector used two measurements.
 
