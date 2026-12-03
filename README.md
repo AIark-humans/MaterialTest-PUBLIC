@@ -16,7 +16,24 @@ My teammate Pratyush Senthil and I developed HELIOS, a flexible radiation shield
   <em>Proton-beam testing of HELIOS at UT MD Anderson Cancer Center.</em>
 </p>
 
-Dose deposition was measured during the experimental beam tests. The Results section describes the Geant4 simulation study.
+Depth-dose profiles were measured using 70 and 220 MeV proton beams. For the range-shift comparison, we used the distal 90% dose point (R90), on the falling side of the Bragg peak. The water-equivalent thickness (WET) is the difference between R90 for the unshielded beam and R90 with the sample upstream of the water measurement. Dividing WET by sample areal density (bulk density × thickness) gives the range reduction per unit areal mass.
+
+### Preliminary prototype comparison
+
+An early HELIOS prototype was compared against HDPE at a nominal physical thickness of 5 cm. The prototype bulk density was confirmed by the fabrication team as 1.06 g/cm³. The following range shifts are reconstructed estimates pending reconciliation with the original beam-test records; the HDPE density is a working assumption.
+
+| Metric | HELIOS | HDPE |
+| --- | ---: | ---: |
+| Physical thickness (cm) | 5.00 | 5.00 |
+| Bulk density (g/cm³) | 1.06 | ~1.00 |
+| Areal density (g/cm²) | 5.30 | ~5.00 |
+| Distal R90 shift / WET (cm) | ~5.13 | ~4.53 |
+| WET per unit thickness | ~1.026 | ~0.906 |
+| WET per unit areal mass (cm³/g) | ~0.968 | ~0.906 |
+
+On this preliminary reconstruction, HELIOS achieved approximately **13% greater proton range reduction at equal thickness** and **7% greater range reduction per unit areal mass** using the assumed HDPE density. The mass-normalized comparison depends on the actual HDPE density. The original depth-dose curves, corresponding beam energy, sample measurements and experimental uncertainty must be reconciled before treating these estimates as final experimental results.
+
+Further development will focus on improving prototype fabrication and mass-normalized stopping performance. The Results section below reports the separate Geant4 simulation study, not the experimental range-shift measurements.
 
 ## Recognition
 
