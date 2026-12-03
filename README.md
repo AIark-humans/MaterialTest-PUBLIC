@@ -2,7 +2,7 @@
 
 My teammate Pratyush Senthil and I developed HELIOS, a flexible radiation shield for spacecraft electronics. I built the Geant4 radiation-transport model and analyzed the energy deposited behind the shield. Pratyush focused on manufacturability.
 
-**Experimental stopping-power characterization:** We tested HELIOS with 70 and 220 MeV proton beams at UT MD Anderson Cancer Center, measuring depth-dose profiles and distal range shifts to characterize proton stopping performance. Direct experimental validation of the Geant4 model is planned as the next stage.
+**Experimental stopping-power characterization:** We tested HELIOS with 70 and 220 MeV proton beams at UT MD Anderson Cancer Center, measuring depth-dose profiles and distal range shifts to characterize proton stopping performance. A follow-up experiment designed to mirror the Geant4 simulations is planned as the next stage.
 
 **Strongest simulated results: 50–150 MeV.** Pooling simulations at 50, 100, and 150 MeV, HELIOS cut absorbed dose by **40%** and high-risk energy-deposition events in silicon by **38%** versus high-density polyethylene (HDPE). It beat HDPE on both measures at each of the three sampled energies.
 
@@ -35,7 +35,7 @@ On this preliminary reconstruction, HELIOS achieved approximately **13% greater 
 
 ### Next stage: direct simulation validation
 
-The beam tests characterize the prototype's effective proton stopping power relative to HDPE; they are not a direct validation of the simulated detector-dose or high-risk-event reductions reported below. The next planned simulation campaign will reproduce the experimental beam energies, sample geometry and measured densities, then compare predicted depth-dose curves and distal R90 shifts directly with the experimental measurements. Further prototype development will target fabrication consistency and mass-normalized stopping performance.
+The beam tests characterize the prototype's effective proton stopping power relative to HDPE; they are not a direct validation of the simulated detector-dose or high-risk-event reductions reported below. A follow-up proton-beam experiment is planned to reproduce the original simulation conditions as closely as practicable, including the beam energies, shielding configurations and detector geometry. Its objective is to compare measured detector energy deposition and absorbed dose directly with Geant4 predictions, rather than infer agreement from the stopping-power measurements. Validation of the high-risk energy-deposition metric will depend on the capabilities of the experimental detector. Further prototype development will target fabrication consistency and mass-normalized stopping performance.
 
 ## Recognition
 
