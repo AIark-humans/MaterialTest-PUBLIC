@@ -18,7 +18,7 @@ My teammate Pratyush Senthil and I developed HELIOS, a flexible radiation shield
   <em>Proton-beam testing of HELIOS at UT MD Anderson Cancer Center.</em>
 </p>
 
-Depth-dose profiles were measured using 70 and 220 MeV proton beams. For the range-shift comparison, we used the distal 90% dose point (R90), on the falling side of the Bragg peak. The water-equivalent thickness (WET) is the difference between R90 for the unshielded beam and R90 with the sample upstream of the water measurement. Dividing WET by sample areal density (bulk density × thickness) gives the range reduction per unit areal mass.
+Depth-dose profiles were measured using 200.3 MeV proton beam. For the range-shift comparison, we used the distal 90% dose point (R90), on the falling side of the Bragg peak. The water-equivalent thickness (WET) is the difference between R90 for the unshielded beam and R90 with the sample upstream of the water measurement. Dividing WET by sample areal density (bulk density × thickness) gives the range reduction per unit areal mass.
 
 ### Preliminary range-shift comparison
 
@@ -45,7 +45,7 @@ The next prototype will prioritize more consistent fabrication. In follow-up bea
 - 2nd place in Materials Science at the [Greater Austin Regional Science & Engineering Fair](https://sciencefest.org/rackforms/output/forms/sfawdsecplcsch/placessecbyschool.php?Page=3).
 - U.S. provisional patent application filed in January 2026.
 
-## Results
+## Simulation Results
 
 The table compares HELIOS with HDPE at each energy in its strongest simulated range.
 
