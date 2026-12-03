@@ -2,11 +2,11 @@
 
 My teammate Pratyush Senthil and I developed HELIOS, a flexible radiation shield for spacecraft electronics. I built the Geant4 radiation-transport model and analyzed the energy deposited behind the shield. Pratyush focused on manufacturability.
 
-**Preliminary physical tests at UT MD Anderson Cancer Center.** We exposed an early HELIOS prototype to a 200.3 MeV proton beam and measured depth-dose profiles to characterize how far the protons traveled. The [preliminary range-shift comparison](#preliminary-range-shift-comparison) provides a starting point as we refine the prototype for more consistent fabrication.
+**Preliminary physical tests at UT MD Anderson Cancer Center.** We exposed an early HELIOS prototype to a 200.3 MeV proton beam and measured depth-dose profiles to characterize how far the protons traveled. The [preliminary range-shift comparison](#preliminary-range-shift-comparison) provides an initial comparison of proton stopping behavior.
 
 **Strongest simulated results: 50–150 MeV.** Pooling simulations at 50, 100, and 150 MeV, HELIOS cut absorbed dose by **40%** and high-risk energy-deposition events in silicon by **38%** versus high-density polyethylene (HDPE). It beat HDPE on both measures at each of the three sampled energies.
 
-[Preliminary beam tests](#preliminary-proton-beam-tests) · [Results](#results) · [Repository structure](#repository-structure)
+[Preliminary beam tests](#preliminary-proton-beam-tests) · [Results](#simulation-results) · [Repository structure](#repository-structure)
 
 <a id="experimental-proton-beam-testing"></a>
 
@@ -35,9 +35,9 @@ This comparison uses an early HELIOS prototype and an HDPE sample, both nominall
 
 The reconstructed shifts suggest **about 13% more proton range reduction at equal thickness**. With the assumed HDPE density, the nominal difference is **about 7% per unit areal mass**, but that estimate is sensitive to the HDPE sample’s actual density.
 
-### Next stage: improve fabrication and compare directly with simulation
+These first tests measured proton range shifts; they did not directly test the simulated dose or high-risk event reductions.
 
-The next prototype will prioritize more consistent fabrication. In follow-up beam tests, we plan to match the simulated beam energies, shielding configurations, and detector geometry as closely as practical so we can compare measured absorbed dose with Geant4 predictions. These first tests measured proton range shifts; they did not directly test the simulated dose or high-risk event reductions.
+**Status:** Original simulation study completed; preliminary proton-beam testing completed.
 
 ## Recognition
 
@@ -84,6 +84,14 @@ The original detector used two measurements.
 
 - **Absorbed dose (rad):** deposited energy divided by the detector mass.
 - **High Risk Events:** simulation steps in the silicon detector with deposited energy per unit step length greater than **10 keV/µm**, as implemented in the [sensitive detector scorer](materialTest/detector.cc). This metric screens for concentrated energy deposition associated with single-event upset risk.
+
+### Related research
+
+The original HELIOS simulations compared shields at equal physical thickness. In my later [Flexible Polymer Radiation Shielding study](https://github.com/AIark-humans/Aerospace-Radiation-Shielding-Sim-And-Analysis-), I compared materials by areal density (g/cm²), which is density times thickness, summed across layers for a composite. For a fixed coverage area, this means comparing shields of equal mass, an important consideration for spacecraft. I applied the same idea to the preliminary beam measurements by normalizing the range shifts by estimated sample areal mass. The experiments characterize proton stopping behavior, while the two simulation studies use different detectors and performance metrics.
+
+## Future work
+
+Further work could compare HELIOS and HDPE at equal areal density using the same beam energies and detector geometry. More consistent fabrication and beam tests that match the simulation setup would also allow a direct comparison of measured and simulated absorbed dose.
 
 ## Repository structure
 
