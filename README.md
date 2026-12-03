@@ -2,7 +2,7 @@
 
 My teammate Pratyush Senthil and I developed HELIOS, a flexible radiation shield for spacecraft electronics. I built the Geant4 radiation-transport model and analyzed the energy deposited behind the shield. Pratyush focused on manufacturability.
 
-**Physical test:** We tested HELIOS with 70 and 220 MeV proton beams at UT MD Anderson Cancer Center and measured dose deposition.
+**Experimental stopping-power characterization:** We tested HELIOS with 70 and 220 MeV proton beams at UT MD Anderson Cancer Center, measuring depth-dose profiles and distal range shifts to characterize proton stopping performance. Direct experimental validation of the Geant4 model is planned as the next stage.
 
 **Strongest simulated results: 50–150 MeV.** Pooling simulations at 50, 100, and 150 MeV, HELIOS cut absorbed dose by **40%** and high-risk energy-deposition events in silicon by **38%** versus high-density polyethylene (HDPE). It beat HDPE on both measures at each of the three sampled energies.
 
@@ -18,7 +18,7 @@ My teammate Pratyush Senthil and I developed HELIOS, a flexible radiation shield
 
 Depth-dose profiles were measured using 70 and 220 MeV proton beams. For the range-shift comparison, we used the distal 90% dose point (R90), on the falling side of the Bragg peak. The water-equivalent thickness (WET) is the difference between R90 for the unshielded beam and R90 with the sample upstream of the water measurement. Dividing WET by sample areal density (bulk density × thickness) gives the range reduction per unit areal mass.
 
-### Preliminary prototype comparison
+### Preliminary experimental stopping-power comparison
 
 An early HELIOS prototype was compared against HDPE at a nominal physical thickness of 5 cm. The prototype bulk density was confirmed by the fabrication team as 1.06 g/cm³. The following range shifts are reconstructed estimates pending reconciliation with the original beam-test records; the HDPE density is a working assumption.
 
@@ -33,7 +33,9 @@ An early HELIOS prototype was compared against HDPE at a nominal physical thickn
 
 On this preliminary reconstruction, HELIOS achieved approximately **13% greater proton range reduction at equal thickness** and **7% greater range reduction per unit areal mass** using the assumed HDPE density. The mass-normalized comparison depends on the actual HDPE density. The original depth-dose curves, corresponding beam energy, sample measurements and experimental uncertainty must be reconciled before treating these estimates as final experimental results.
 
-Further development will focus on improving prototype fabrication and mass-normalized stopping performance. The Results section below reports the separate Geant4 simulation study, not the experimental range-shift measurements.
+### Next stage: direct simulation validation
+
+The beam tests characterize the prototype's effective proton stopping power relative to HDPE; they are not a direct validation of the simulated detector-dose or high-risk-event reductions reported below. The next planned simulation campaign will reproduce the experimental beam energies, sample geometry and measured densities, then compare predicted depth-dose curves and distal R90 shifts directly with the experimental measurements. Further prototype development will target fabrication consistency and mass-normalized stopping performance.
 
 ## Recognition
 
