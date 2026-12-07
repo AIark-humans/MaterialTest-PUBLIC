@@ -37,7 +37,7 @@ The measured range shifts indicate **about 13% more proton range reduction at eq
 
 These first tests measured proton range shifts; they did not directly test the simulated dose or high-risk event reductions.
 
-**Status:** Original simulation study completed; preliminary proton-beam testing completed.
+**Status:** Ongoing research; original simulation study and preliminary proton-beam testing completed.
 
 ## Recognition
 
