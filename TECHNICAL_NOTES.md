@@ -13,7 +13,7 @@ My teammate Pratyush Senthil and I developed HELIOS, a flexible radiation shield
 ## Preliminary proton-beam tests
 
 <p align="center">
-  <a href="assets/photos/helios-test-setup.jpg"><img src="assets/photos/helios-test-setup.jpg" alt="HELIOS proton-beam testing equipment at UT MD Anderson Cancer Center" width="560"></a>
+  <a href="assets/photos/helios-test-setup.jpg"><img src="assets/photos/helios-test-setup.jpg" alt="HELIOS proton-beam testing equipment at UT MD Anderson Cancer Center" width="640"></a>
   <br>
   <em>Proton-beam testing of HELIOS at UT MD Anderson Cancer Center.</em>
 </p>
@@ -59,7 +59,7 @@ The table compares HELIOS with HDPE at each energy in its strongest simulated ra
 For HELIOS and HDPE, the archived [50 MeV](Data/official_proton_50MeV.csv), [100 MeV](Data/official_proton_100MeV.csv), and [150 MeV](Data/official_proton_150MeV.csv) files use matching thickness grids at each energy: 2–15 cm for 50 and 100 MeV (27 settings each) and 2–20 cm for 150 MeV (37 settings), in 0.5 cm steps. For each metric, the aggregate is `100 × (1 − total HELIOS / total HDPE)` across all 91 matched settings. No solar spectrum weights are applied.
 
 <p align="center">
-  <a href="Graphs/plot_Rad_100MeV.svg"><img src="Graphs/plot_Rad_100MeV.svg" alt="Dose versus shield thickness for the three material comparisons at 100 MeV" width="720"></a>
+  <a href="Graphs/plot_Rad_100MeV.svg"><img src="Graphs/plot_Rad_100MeV.svg" alt="Dose versus shield thickness for the three material comparisons at 100 MeV" width="640"></a>
   <br>
   <em>Absorbed dose by shielding thickness at 100 MeV, shown at each thickness in the dataset.</em>
 </p>

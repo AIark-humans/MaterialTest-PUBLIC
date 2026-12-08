@@ -23,15 +23,21 @@ I built the Geant4 radiation-transport model and analyzed energy deposition behi
 | 150 MeV | 37.00% | 33.23% |
 | Aggregate (50, 100, 150 MeV) | 39.77% | 37.59% |
 
-![Absorbed dose at 100 MeV](https://github.com/AIark-humans/MaterialTest-PUBLIC/blob/main/Graphs/plot_Rad_100MeV.svg)
+<p align="center">
+  <img src="Graphs/plot_Rad_100MeV.svg" alt="Absorbed dose at 100 MeV" width="640">
+</p>
 
-![High-risk events at 100 MeV](https://github.com/AIark-humans/MaterialTest-PUBLIC/blob/main/Graphs/plot_HRE_100MeV.png)
+<p align="center">
+  <img src="Graphs/plot_HRE_100MeV.png" alt="High-risk events at 100 MeV" width="640">
+</p>
 
 The high-risk metric counts silicon detector steps above 10 kiloelectronvolts per micrometer (keV/µm), not measured bit flips. Neither metric improved over HDPE at 10, 25 or 300 MeV. Across all six energies, pooled reductions were 26.2% and 29.4%, respectively.
 
 ### Preliminary proton-beam tests
 
-![Proton-beam test setup at the University of Texas MD Anderson](https://github.com/AIark-humans/MaterialTest-PUBLIC/blob/main/assets/photos/helios-test-setup.jpg)
+<p align="center">
+  <img src="assets/photos/helios-test-setup.jpg" alt="Proton-beam test setup at the University of Texas MD Anderson" width="640">
+</p>
 
 We measured proton range shifts at UT MD Anderson Cancer Center using a 200.3 MeV beam and the distal 90% dose point (R90).
 
