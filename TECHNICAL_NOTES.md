@@ -41,7 +41,7 @@ These first tests measured proton range shifts; they did not directly test the s
 
 ## Recognition
 
-- 2nd place in Materials Science at the [Texas Science & Engineering Fair](https://txsef.tamu.edu/awards/2026-category-awards/) at Texas A&M University (College Station, TX).
+- 2nd place in Materials Science at the [Texas Science & Engineering Fair](https://txsef.tamu.edu/awards/2026-category-awards/) at Texas A&M University (College Station, Texas).
 - 2nd place in Materials Science at the [Greater Austin Regional Science & Engineering Fair](https://sciencefest.org/rackforms/output/forms/sfawdsecplcsch/placessecbyschool.php?Page=3).
 - U.S. provisional patent application filed in January 2026.
 
@@ -69,8 +69,6 @@ Performance was energy-dependent: neither metric improved relative to HDPE at 10
 [`combined_output.csv`](Data/combined_output.csv) combines the six public energy-specific comma-separated values (CSV) files and identifies each row's proton energy.
 
 ## Material design
-
-HELIOS stands for **Hydrogel Enhancing Layer Integrated Orbital Shield**.
 
 The original simulation compared HELIOS against HDPE and a fixed 6 mm aluminum wall as a baseline. The aluminum thickness remained constant throughout the sweep. The thickness axis refers to the variable shielding configurations.
 
