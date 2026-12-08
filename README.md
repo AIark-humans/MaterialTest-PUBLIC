@@ -1,4 +1,4 @@
-# HELIOS
+# Hydrogel Enhancing Layer Integrated Orbital Shield (HELIOS)
 
 **Summary:** My teammate and I developed a flexible radiation shield for spacecraft electronics. In simulations at 50, 100 and 150 megaelectronvolts (MeV), HELIOS reduced absorbed dose by about 40% and high-risk energy-deposition events by 38% compared with high-density polyethylene (HDPE). We also tested an early prototype in a proton beam.
 
