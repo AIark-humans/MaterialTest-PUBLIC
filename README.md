@@ -1,6 +1,6 @@
 # HELIOS
 
-**TL;DR:** My teammate and I developed a flexible radiation shield for spacecraft electronics. In simulations at 50, 100 and 150 MeV, HELIOS reduced absorbed dose by about 40% and high-risk energy-deposition events by 38% compared with HDPE. We also tested an early prototype in a proton beam.
+**Summary:** My teammate and I developed a flexible radiation shield for spacecraft electronics. In simulations at 50, 100 and 150 megaelectronvolts (MeV), HELIOS reduced absorbed dose by about 40% and high-risk energy-deposition events by 38% compared with high-density polyethylene (HDPE). We also tested an early prototype in a proton beam.
 
 **Status:** Ongoing research.
 
@@ -27,11 +27,11 @@ I built the Geant4 radiation-transport model and analyzed energy deposition behi
 
 ![High-risk events at 100 MeV](https://github.com/AIark-humans/MaterialTest-PUBLIC/blob/main/Graphs/plot_HRE_100MeV.png)
 
-The high-risk metric counts silicon detector steps above 10 keV/µm, not measured bit flips. Neither metric improved over HDPE at 10, 25 or 300 MeV. Across all six energies, pooled reductions were 26.2% and 29.4%, respectively.
+The high-risk metric counts silicon detector steps above 10 kiloelectronvolts per micrometer (keV/µm), not measured bit flips. Neither metric improved over HDPE at 10, 25 or 300 MeV. Across all six energies, pooled reductions were 26.2% and 29.4%, respectively.
 
 ### Preliminary proton-beam tests
 
-![Proton-beam test setup at UT MD Anderson](https://github.com/AIark-humans/MaterialTest-PUBLIC/blob/main/assets/photos/helios-test-setup.jpg)
+![Proton-beam test setup at the University of Texas MD Anderson](https://github.com/AIark-humans/MaterialTest-PUBLIC/blob/main/assets/photos/helios-test-setup.jpg)
 
 We measured proton range shifts at UT MD Anderson Cancer Center using a 200.3 MeV beam and the distal 90% dose point (R90).
 
@@ -42,7 +42,7 @@ We measured proton range shifts at UT MD Anderson Cancer Center using a 200.3 Me
 | Physical thickness (cm) | 5.00 | 5.00 |
 | Bulk density (g/cm³) | 1.06 | ~1.00 |
 | Areal density (g/cm²) | 5.30 | ~5.00 |
-| Distal R90 shift / WET (cm) | ~5.13 | ~4.53 |
+| Distal R90 shift / water-equivalent thickness (WET) (cm) | ~5.13 | ~4.53 |
 | WET per unit thickness | ~1.026 | ~0.906 |
 | WET per unit areal mass (cm³/g) | ~0.968 | ~0.906 |
 
@@ -52,6 +52,6 @@ The measured shifts suggest about 13% more range reduction at equal thickness, o
 
 ## Recognition
 
-- 2nd Grand Award, [Texas Science & Engineering Fair](https://txsef.tamu.edu/awards/2026-category-awards/), College Station, TX.
+- 2nd Grand Award, [Texas Science & Engineering Fair](https://txsef.tamu.edu/awards/2026-category-awards/), College Station, Texas.
 - 2nd place, Materials Science, [Greater Austin Regional Science & Engineering Fair](https://sciencefest.org/rackforms/output/forms/sfawdsecplcsch/placessecbyschool.php?Page=3).
-- U.S. provisional patent application filed in January 2026.
+- United States provisional patent application filed in January 2026.
