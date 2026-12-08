@@ -1,4 +1,4 @@
-# HELIOS material test
+# Hydrogel Enhancing Layer Integrated Orbital Shield (HELIOS) material test
 
 This Geant4 example sweeps aluminum (`G4_Al`), high-density polyethylene (0.961 g/cm³), and elemental carbon (`G4_C`) shields. Each shield is 40 cm × 40 cm and varies in thickness from 2 to 15 cm in 0.5 cm steps. A 5 cm vacuum gap separates the shield from a 60 cm × 60 cm × 5 cm elemental silicon (`G4_Si`) scoring block.
 
@@ -13,7 +13,7 @@ cmake -S . -B build -DCMAKE_PREFIX_PATH="<Geant4 install prefix>" -DCMAKE_BUILD_
 cmake --build build --config Release
 ```
 
-Load your Geant4 runtime environment with `geant4.sh` on Unix-like systems or `geant4.bat` in the Windows command prompt. Run the executable from the directory where you want the CSVs.
+Load your Geant4 runtime environment with `geant4.sh` on Unix-like systems or `geant4.bat` in the Windows command prompt. Run the executable from the directory where you want the comma-separated values (CSV) files.
 
 ```sh
 ./build/matTest --events 10
