@@ -2,9 +2,9 @@
 
 My teammate Pratyush Senthil and I developed HELIOS, a flexible radiation shield for spacecraft electronics. I built the Geant4 radiation-transport model and analyzed the energy deposited behind the shield. Pratyush focused on manufacturability.
 
-**Preliminary physical tests at the University of Texas MD Anderson Cancer Center.** We exposed an early HELIOS prototype to a 200.3 megaelectronvolt (MeV) proton beam and measured depth-dose profiles to characterize how far the protons traveled. The [preliminary range-shift comparison](#preliminary-range-shift-comparison) provides an initial comparison of proton stopping behavior.
+**Preliminary physical tests at the University of Texas MD Anderson Cancer Center.** We exposed an early HELIOS prototype to a 200.3 megaelectronvolt (MeV) proton beam and measured depth-dose profiles to characterize how far the protons traveled. The [preliminary range-shift comparison](#preliminary-range-shift-comparison) shows the measured shifts for two 5 cm samples.
 
-**Strongest simulated results: 50–150 MeV.** Pooling simulations at 50, 100, and 150 MeV, HELIOS cut absorbed dose by **40%** and high-risk energy-deposition events in silicon by **38%** versus high-density polyethylene (HDPE). It beat HDPE on both measures at each of the three sampled energies.
+**Strongest simulated results: 50–150 MeV.** Pooling simulations at 50, 100, and 150 MeV, HELIOS cut absorbed dose by **40%** and high-risk energy-deposition events in silicon by **38%** versus high-density polyethylene (HDPE). Both measures were lower for HELIOS at each of those three energies.
 
 [Preliminary beam tests](#preliminary-proton-beam-tests) · [Results](#simulation-results) · [Repository structure](#repository-structure)
 
@@ -70,7 +70,7 @@ Performance was energy-dependent: neither metric improved relative to HDPE at 10
 
 ## Material design
 
-The original simulation compared HELIOS against HDPE and a fixed 6 mm aluminum wall as a baseline. The aluminum thickness remained constant throughout the sweep. The thickness axis refers to the variable shielding configurations.
+The original simulations varied the thickness of HELIOS and HDPE. The aluminum reference wall stayed at 6 mm throughout the sweep.
 
 ## Methodology
 
@@ -78,10 +78,10 @@ I used Geant4 to model proton transport through the shielding and score absorbed
 
 The public sample CSVs cover **10, 25, 50, 100, 150, and 300 MeV** protons. Most cover 2–15 cm shield thicknesses; the 150 MeV file extends to 20 cm. The original simulation driver swept 10, 25, 50, 100, and 300 MeV using **100,000 primary protons per run**. The archived 150 MeV output is included as data; that energy is not in the original driver’s sweep.
 
-The original detector used two measurements.
+The simulation recorded two detector quantities.
 
 - **Absorbed dose (rad):** deposited energy divided by the detector mass.
-- **High Risk Events:** simulation steps in the silicon detector with deposited energy per unit step length greater than **10 keV/µm**, as implemented in the [sensitive detector scorer](materialTest/detector.cc). This metric screens for concentrated energy deposition associated with single-event upset risk.
+- **High-risk events** (`High Risk Events` in the data): simulation steps in the silicon detector with deposited energy per unit step length greater than **10 keV/µm**, as implemented in the [sensitive detector scorer](materialTest/detector.cc). This metric screens for concentrated energy deposition associated with single-event upset risk.
 
 ### Related research
 

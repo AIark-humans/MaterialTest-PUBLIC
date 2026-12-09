@@ -1,16 +1,12 @@
 # Hydrogel Enhancing Layer Integrated Orbital Shield (HELIOS)
 
-**Summary:** My teammate and I developed a flexible radiation shield for spacecraft electronics. In simulations at 50, 100 and 150 megaelectronvolts (MeV), HELIOS reduced absorbed dose by about 40% and high-risk energy-deposition events by 38% compared with high-density polyethylene (HDPE). We also tested an early prototype in a proton beam.
+My teammate and I developed a flexible proton shield for spacecraft electronics. Across simulations at 50, 100, and 150 megaelectronvolts (MeV), HELIOS reduced absorbed dose by about 40% and high-risk energy-deposition events by 38% compared with high-density polyethylene (HDPE). We also measured how far a proton beam traveled after passing through an early prototype.
 
 **Status:** Ongoing research.
 
-## Problem
+## Simulation design and contributions
 
-We wanted to develop a flexible shield to protect spacecraft electronics from energetic protons.
-
-## What I did
-
-I built the Geant4 radiation-transport model and analyzed energy deposition behind the shield. My teammate Pratyush Senthil focused on manufacturability. We compared HELIOS and HDPE at matching physical thicknesses and included a fixed 6 mm aluminum reference wall. We ran simulations with 100,000 primary protons per run.
+I built the Geant4 radiation-transport model and analyzed energy deposition behind the shield. My teammate Pratyush Senthil focused on manufacturability. We compared HELIOS and HDPE at matching physical thicknesses and included a fixed 6 mm aluminum reference wall. Each simulation used 100,000 primary protons.
 
 ## Results
 
@@ -31,15 +27,15 @@ I built the Geant4 radiation-transport model and analyzed energy deposition behi
   <img src="Graphs/plot_HRE_100MeV.png" alt="High-risk events at 100 MeV" width="640">
 </p>
 
-The high-risk metric counts silicon detector steps above 10 kiloelectronvolts per micrometer (keV/µm), not measured bit flips. Neither metric improved over HDPE at 10, 25 or 300 MeV. Across all six energies, pooled reductions were 26.2% and 29.4%, respectively.
+The high-risk metric counts simulation steps in silicon where energy deposition exceeds 10 kiloelectronvolts per micrometer (keV/µm). It serves as a proxy for bit-flip risk. Neither metric improved over HDPE at 10, 25, or 300 MeV. Pooling all six energies gives a 26.2% reduction in absorbed dose and a 29.4% reduction in high-risk events.
 
 ### Preliminary proton-beam tests
 
 <p align="center">
-  <img src="assets/photos/helios-test-setup.jpg" alt="Proton-beam test setup at the University of Texas MD Anderson" width="640">
+  <img src="assets/photos/helios-test-setup.jpg" alt="Proton-beam test setup at the University of Texas MD Anderson Cancer Center" width="640">
 </p>
 
-We measured proton range shifts at UT MD Anderson Cancer Center using a 200.3 MeV beam and the distal 90% dose point (R90).
+We measured proton range shifts at the University of Texas MD Anderson Cancer Center. We used a 200.3 MeV beam and recorded the depth at which the dose fell to 90% of its peak (distal R90).
 
 <a id="preliminary-range-shift-comparison"></a>
 
@@ -52,9 +48,9 @@ We measured proton range shifts at UT MD Anderson Cancer Center using a 200.3 Me
 | WET per unit thickness | ~1.026 | ~0.906 |
 | WET per unit areal mass (cm³/g) | ~0.968 | ~0.906 |
 
-The measured shifts suggest about 13% more range reduction at equal thickness, or about 7% per unit mass using the assumed HDPE density. Measurement uncertainty has not been quantified. These tests measured range shifts, not the simulated dose or high-risk-event reductions.
+At equal thickness, HELIOS shortened the proton range by about 13% more than HDPE. Using the assumed HDPE density, its range reduction per unit areal mass was about 7% greater. Measurement uncertainty remains unquantified. The dose and high-risk event reductions above come from simulation.
 
-[Simulation data](https://github.com/AIark-humans/MaterialTest-PUBLIC/blob/main/Data/) · [Plots](https://github.com/AIark-humans/MaterialTest-PUBLIC/blob/main/Graphs/) · [Public reference code](https://github.com/AIark-humans/MaterialTest-PUBLIC/blob/main/materialTest/) · [Technical notes](TECHNICAL_NOTES.md)
+[Simulation data](Data/) · [Plots](Graphs/) · [Public reference code](materialTest/) · [Technical notes](TECHNICAL_NOTES.md)
 
 ## Recognition
 
