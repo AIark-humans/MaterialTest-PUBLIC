@@ -41,7 +41,7 @@ These first tests measured proton range shifts; they did not directly test the s
 
 ## Recognition
 
-- 2nd place in Materials Science at the [Texas Science & Engineering Fair](https://txsef.tamu.edu/awards/2026-category-awards/) at Texas A&M University (College Station, Texas).
+- 2nd Place Grand Award in Material Science at the [Texas Science & Engineering Fair](https://txsef.tamu.edu/awards/2026-category-awards/) at Texas A&M University (College Station, Texas).
 - 2nd place in Materials Science at the [Greater Austin Regional Science & Engineering Fair](https://sciencefest.org/rackforms/output/forms/sfawdsecplcsch/placessecbyschool.php?Page=3).
 - U.S. provisional patent application filed in January 2026.
 
