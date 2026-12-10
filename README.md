@@ -54,6 +54,6 @@ At equal thickness, HELIOS shortened the proton range by about 13% more than HDP
 
 ## Recognition
 
-- 2nd Grand Award, [Texas Science & Engineering Fair](https://txsef.tamu.edu/awards/2026-category-awards/), College Station, Texas.
+- 2nd Place Grand Award in Material Science, [Texas Science & Engineering Fair](https://txsef.tamu.edu/awards/2026-category-awards/), College Station, Texas.
 - 2nd place, Materials Science, [Greater Austin Regional Science & Engineering Fair](https://sciencefest.org/rackforms/output/forms/sfawdsecplcsch/placessecbyschool.php?Page=3).
 - United States provisional patent application filed in January 2026.
